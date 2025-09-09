@@ -1,0 +1,55 @@
+{
+  "execution_metadata": {
+    "connector_type": "outlook",
+    "connector_name": "Outlook Connector",
+    "execution_time": "2025-09-08T04:19:38.930675+00:00",
+    "total_files": 1,
+    "total_groups": 0,
+    "processing_duration_seconds": 5.302324,
+    "files_processed": 1,
+    "supports_groups": false
+  },
+  "discovered_roles": [],
+  "standardized_documents": [
+    {
+      "file_source_path": "Not Applicable",
+      "filename": "conversation_TestEmail.eml",
+      "content_hash": "bb869958bcd218c27d236ae3456b9736fc4bf3ccdedae15b864d709133099460",
+      "unique_document_id": "outlook-Not Applicable-bb869958",
+      "origin": "outlook",
+      "storage_id": "Not Applicable-bb869958",
+      "file_content_raw": "Tm8gQ29udGVudCBGb3VuZA==",
+      "metadata": {
+        "conversation_id": "outlook-conv-AQQkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoAEACrh4VlaojsSL61UNrxCRuz",
+        "document_type": "email_conversation",
+        "messages": [
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAHXyroAAAA=",
+            "subject": "TestEmail",
+            "from": "vraj3682@outlook.com",
+            "to": [
+              "vrajm@zignuts.com"
+            ],
+            "date": "2025-09-08T04:19:04Z",
+            "attachments": []
+          }
+        ]
+      },
+      "user_permissions": [],
+      "role_permissions": [],
+      "processing_stage": "intake_complete",
+      "processing_mode": "full_processing",
+      "processing_started_at": "2025-09-08 04:19:38.929277",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-08T04:19:38.930555",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "content_changed"
+    }
+  ]
+}

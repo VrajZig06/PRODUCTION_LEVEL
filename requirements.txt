@@ -1,0 +1,17 @@
+# Core dependencies
+pydantic>=2.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# SharePoint connector dependencies
+msal>=1.29.0
+cryptography>=41.0.7
+
+# Optional connector dependencies (uncomment as needed)
+# google-auth>=2.0.0  # For Google Drive connector
+# google-api-python-client>=2.0.0  # For Google Drive connector
+# dropbox>=11.0.0  # For Dropbox connector
+# boto3>=1.26.0  # For S3 connector
+# azure-storage-blob>=12.0.0  # For Azure Blob connector
+
+

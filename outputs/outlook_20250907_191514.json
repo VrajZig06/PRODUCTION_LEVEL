@@ -1,0 +1,147 @@
+{
+  "execution_metadata": {
+    "connector_type": "outlook",
+    "connector_name": "Outlook Connector",
+    "execution_time": "2025-09-07T13:45:52.614707",
+    "total_files": 2,
+    "total_groups": 0,
+    "processing_duration_seconds": 37.315368,
+    "files_processed": 2,
+    "supports_groups": false
+  },
+  "discovered_roles": [],
+  "standardized_documents": [
+    {
+      "file_source_path": "Not Applicable",
+      "filename": "conversation_Re: Test Outlook.eml",
+      "content_hash": "No Content Found",
+      "unique_document_id": "outlook-Not Applicable-b'No Conte'",
+      "origin": "outlook",
+      "storage_id": "Not Applicable-b'No Conte'",
+      "file_content_raw": "Tm8gQ29udGVudCBGb3VuZA==",
+      "metadata": {
+        "conversation_id": "outlook-conv-AQQkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoAEABRApjWmnYHSrNKr79uapxs",
+        "document_type": "email_conversation",
+        "messages": [
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBDAAAAPsZ-NMZJyZFngb1ARwBI8oAAAIFawAAAA==",
+            "subject": "Test Outlook",
+            "from": "vrajm@zignuts.com",
+            "to": [
+              "vraj3682@outlook.com"
+            ],
+            "date": "2025-09-07T12:10:34Z",
+            "attachments": []
+          },
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAJ7oAAAAA==",
+            "subject": "Re: Test Outlook",
+            "from": "vraj3682@outlook.com",
+            "to": [
+              "vrajm@zignuts.com"
+            ],
+            "date": "2025-09-07T12:13:46Z",
+            "attachments": []
+          },
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAHJ8jcAAAA=",
+            "subject": "Re: Test Outlook",
+            "from": "vraj3682@outlook.com",
+            "to": [
+              "vrajm@zignuts.com"
+            ],
+            "date": "2025-09-07T13:41:24Z",
+            "attachments": [
+              {
+                "filename": "component of computer.pdf",
+                "document_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAHJ8jcAAAA=-att-1",
+                "size": 865138
+              }
+            ]
+          }
+        ]
+      },
+      "user_permissions": [],
+      "role_permissions": [],
+      "processing_stage": "intake_complete",
+      "processing_mode": "full_processing",
+      "processing_started_at": "2025-09-07 13:45:50.317699",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-07T13:45:50.436360",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "new_document"
+    },
+    {
+      "file_source_path": "Not Applicable",
+      "filename": "conversation_Test Outlook.eml",
+      "content_hash": "No Content Found",
+      "unique_document_id": "outlook-Not Applicable-b'No Conte'",
+      "origin": "outlook",
+      "storage_id": "Not Applicable-b'No Conte'",
+      "file_content_raw": "Tm8gQ29udGVudCBGb3VuZA==",
+      "metadata": {
+        "conversation_id": "outlook-conv-AQQkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoAEABRApjWmnYHSrNKr79uapxs",
+        "document_type": "email_conversation",
+        "messages": [
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBDAAAAPsZ-NMZJyZFngb1ARwBI8oAAAIFawAAAA==",
+            "subject": "Test Outlook",
+            "from": "vrajm@zignuts.com",
+            "to": [
+              "vraj3682@outlook.com"
+            ],
+            "date": "2025-09-07T12:10:34Z",
+            "attachments": []
+          },
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAJ7oAAAAA==",
+            "subject": "Re: Test Outlook",
+            "from": "vraj3682@outlook.com",
+            "to": [
+              "vrajm@zignuts.com"
+            ],
+            "date": "2025-09-07T12:13:46Z",
+            "attachments": []
+          },
+          {
+            "message_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAHJ8jcAAAA=",
+            "subject": "Re: Test Outlook",
+            "from": "vraj3682@outlook.com",
+            "to": [
+              "vrajm@zignuts.com"
+            ],
+            "date": "2025-09-07T13:41:24Z",
+            "attachments": [
+              {
+                "filename": "component of computer.pdf",
+                "document_id": "outlook-msg-AQMkADAwATNiZmYAZS05ZmM4LTcwOTkALTAwAi0wMAoARgAAAyORyQe9z8FHt0cZaJPo2mAHAPsZ-NMZJyZFngb1ARwBI8oAAAIBCQAAAPsZ-NMZJyZFngb1ARwBI8oAAAHJ8jcAAAA=-att-1",
+                "size": 865138
+              }
+            ]
+          }
+        ]
+      },
+      "user_permissions": [],
+      "role_permissions": [],
+      "processing_stage": "intake_complete",
+      "processing_mode": "full_processing",
+      "processing_started_at": "2025-09-07 13:45:50.450270",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-07T13:45:50.450413",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "new_document"
+    }
+  ]
+}
