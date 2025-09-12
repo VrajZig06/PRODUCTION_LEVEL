@@ -2552,3 +2552,1250 @@ Traceback (most recent call last):
   File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:44,620 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:46,876 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:51,130 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:51,130 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:49:51,131 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:158 - Error : 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:51,370 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:53,583 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:57,820 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:49:57,820 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:49:57,821 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:255 - Failed to retrieve site users: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 242, in get_site_users
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:44,436 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:46,690 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:50,912 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:50,913 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:50:50,913 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:158 - Error : 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:51,154 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:53,423 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:57,685 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:50:57,686 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:50:57,687 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:255 - Failed to retrieve site users: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 242, in get_site_users
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-09 18:51:29,850 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:51:32,395 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:51:36,918 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:51:36,919 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:51:36,919 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:442 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 433, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:57:08,848 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:57:11,395 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:57:16,057 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:57:16,058 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:57:16,058 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:443 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 434, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:58:21,713 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:58:24,500 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:58:29,089 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-09 18:58:29,089 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-09 18:58:29,089 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:443 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 434, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:16:14,231 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:16:16,640 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:16:21,090 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:16:21,090 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:16:21,091 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:443 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 434, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:19:14,876 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:348 - Error processing connector OneDrive Connector: cannot access local variable 'file' where it is not associated with a value
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 416, in standarized_files
+    content_bytes = self.download_file_sync(download_url)
+                                            ^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'download_url' where it is not associated with a value
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 160, in process_connector_standalone
+    browse_result = connector.browse_files_sync()
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 513, in browse_files_sync
+    return {"files": self._integration.browse_files_sync(file_queue) ,"groups": []}
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 371, in browse_files_sync
+    standard_format_files = self.standarized_files(all_tenant_files)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 426, in standarized_files
+    logger.error(f"Error processing file {file.get('id')}: {str(e)}", exc_info=True)
+                                          ^^^^
+UnboundLocalError: cannot access local variable 'file' where it is not associated with a value
+2025-09-10 10:19:48,304 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:19:50,798 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:19:55,259 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:19:55,260 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:19:55,260 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:445 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 436, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:27:51,557 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:27:54,037 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:27:58,464 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:27:58,465 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:27:58,465 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:445 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 436, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:38:26,434 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:38:28,830 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:38:33,298 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:38:33,299 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:38:33,299 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:454 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 445, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:43:43,819 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:43:46,274 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:43:50,718 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:43:50,719 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:43:50,719 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:46:34,338 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:46:36,783 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:46:41,211 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:46:41,212 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:46:41,212 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:460 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 451, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 10:46:41,650 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:44,035 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:48,401 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:48,403 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:46:48,403 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:479 - Failed to download file https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 468, in download_file_sync
+    response = self._make_request(file_path, method="GET")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:48,780 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:51,229 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:55,719 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 10:46:55,721 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 10:46:55,721 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:479 - Failed to download file https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 468, in download_file_sync
+    response = self._make_request(file_path, method="GET")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:27:41,080 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:348 - Error processing connector OneDrive Connector: 'OneDriveIntegration' object has no attribute 'fetch_all_files_for_user'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 160, in process_connector_standalone
+    browse_result = connector.browse_files_sync()
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 516, in browse_files_sync
+    return {"files": self._integration.browse_files_sync(file_queue) ,"groups": []}
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 361, in browse_files_sync
+    all_files_for_user = self.fetch_all_files_for_user(userid)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'OneDriveIntegration' object has no attribute 'fetch_all_files_for_user'. Did you mean: 'fetch_all_folders_files_for_user'?
+2025-09-10 11:28:51,816 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 11:28:54,249 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 11:28:58,735 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 11:28:58,736 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 11:28:58,736 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:449 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 440, in get_file_users
+    permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/permissions
+2025-09-10 11:28:59,216 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:01,700 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:06,174 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:06,176 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 11:29:06,176 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:468 - Failed to download file https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 457, in download_file_sync
+    response = self._make_request(file_path, method="GET")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:06,593 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:09,113 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:13,523 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:29:13,524 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 11:29:13,524 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:468 - Failed to download file https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 457, in download_file_sync
+    response = self._make_request(file_path, method="GET")
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/None/items/915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406/content
+2025-09-10 11:43:44,581 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:348 - Error processing connector OneDrive Connector: 'list' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 160, in process_connector_standalone
+    browse_result = connector.browse_files_sync()
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 512, in browse_files_sync
+    return {"files": self._integration.browse_files_sync(file_queue) ,"groups": []}
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 367, in browse_files_sync
+    standard_format_files = self.standarized_files(all_tenant_files.get('files', []))
+                                                   ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+2025-09-10 11:47:50,537 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 504 Server Error: Gateway Timeout for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/31bf8af35d3a1db7/items/31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018/permissions
+2025-09-10 12:50:07,061 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drive/items/root/children
+2025-09-10 12:50:09,240 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drive/items/root/children
+2025-09-10 12:50:13,399 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drive/items/root/children
+2025-09-10 12:50:13,400 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 12:50:13,400 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:315 - ERROR in fetch_all_files_for_user: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drive/items/root/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 271, in fetch_all_folders_files_for_user
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drive/items/root/children
+2025-09-10 14:25:38,245 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:451 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 0
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission.get('grantedToIdentities', {})[0].get('user', {}).get("email")
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0
+2025-09-10 14:25:40,686 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:451 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: list index out of range
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission.get('grantedToIdentities', {})[0].get('user', {}).get("email")
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2025-09-10 14:25:43,478 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:451 - Error fetching users for file 31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018: 0
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission.get('grantedToIdentities', {})[0].get('user', {}).get("email")
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0
+2025-09-10 14:28:22,925 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 0
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {})[0]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0
+2025-09-10 14:28:25,556 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: list index out of range
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {})[0]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2025-09-10 14:28:28,190 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018: 0
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {})[0]
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 0
+2025-09-10 14:29:05,061 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'list' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'first'
+2025-09-10 14:29:07,707 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: 'list' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'first'
+2025-09-10 14:29:10,140 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018: 'dict' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'first'
+2025-09-10 14:31:28,378 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'list' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'first'
+2025-09-10 14:31:30,650 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: 'list' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'first'
+2025-09-10 14:31:33,281 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018: 'dict' object has no attribute 'first'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    grantedToObj = permission.get('grantedToIdentities', {}).first()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'first'
+2025-09-10 14:33:34,822 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'list' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 449, in get_file_users
+    granted_to = grantedToObj.get('user', {}).get("email")
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+2025-09-10 14:33:36,970 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:455 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: 'list' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 449, in get_file_users
+    granted_to = grantedToObj.get('user', {}).get("email")
+                 ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+2025-09-10 14:35:51,201 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:452 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'grantedToIdentities'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission["grantedToIdentities"][0]["user"]["email"]
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'grantedToIdentities'
+2025-09-10 14:35:54,004 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:452 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: list index out of range
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission["grantedToIdentities"][0]["user"]["email"]
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+2025-09-10 14:35:56,902 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:452 - Error fetching users for file 31BF8AF35D3A1DB7!sade9c56437c444ec9b766b2350bfd018: 'grantedToIdentities'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission["grantedToIdentities"][0]["user"]["email"]
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'grantedToIdentities'
+2025-09-10 14:37:32,475 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:452 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'grantedToV2'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission["grantedToV2"]["siteUser"]["email"]
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'grantedToV2'
+2025-09-10 14:37:34,557 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:452 - Error fetching users for file 31BF8AF35D3A1DB7!s27166e10a6df49d9bee72d78a097ff16: 'grantedToV2'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 446, in get_file_users
+    granted_to = permission["grantedToV2"]["siteUser"]["email"]
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'grantedToV2'
+2025-09-10 14:55:15,654 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 14:55:18,153 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 14:55:22,298 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 14:55:22,299 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 14:55:22,299 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:255 - Failed to retrieve site users: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 242, in get_site_users
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 14:57:24,218 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:315 - Error processing file unknown: 3 validation errors for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.1
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_jaydevd@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.2
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vrajm@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 275, in process_connector_standalone
+    doc = StandardizedDocument(
+        filename=file_name,
+    ...<9 lines>...
+        processing_started_at=datetime.now(timezone.utc)
+    )
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/pydantic/main.py", line 253, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 3 validation errors for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.1
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_jaydevd@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.2
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vrajm@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+2025-09-10 14:57:26,041 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:315 - Error processing file unknown: 'dict_keys' object is not subscriptable
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 243, in process_connector_standalone
+    doc_status, existing_doc = check_document_status(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        origin=origin,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        role_permissions=mapped_role_ids
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/MockSQLDatabaseUtils.py", line 323, in check_document_status
+    return _mock_db.check_document_status(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        origin, unique_document_id, content_hash,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        user_permissions, role_permissions
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/MockSQLDatabaseUtils.py", line 195, in check_document_status
+    'user_permissions': user_permissions[:-1] if user_permissions else [],
+                        ~~~~~~~~~~~~~~~~^^^^^
+TypeError: 'dict_keys' object is not subscriptable
+2025-09-10 14:57:28,051 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:315 - Error processing file unknown: 'dict_keys' object is not subscriptable
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 243, in process_connector_standalone
+    doc_status, existing_doc = check_document_status(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        origin=origin,
+        ^^^^^^^^^^^^^^
+    ...<3 lines>...
+        role_permissions=mapped_role_ids
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/MockSQLDatabaseUtils.py", line 323, in check_document_status
+    return _mock_db.check_document_status(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        origin, unique_document_id, content_hash,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        user_permissions, role_permissions
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/MockSQLDatabaseUtils.py", line 195, in check_document_status
+    'user_permissions': user_permissions[:-1] if user_permissions else [],
+                        ~~~~~~~~~~~~~~~~^^^^^
+TypeError: 'dict_keys' object is not subscriptable
+2025-09-10 14:58:49,421 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:315 - Error processing file unknown: 3 validation errors for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.1
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_jaydevd@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.2
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vrajm@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 275, in process_connector_standalone
+    doc = StandardizedDocument(
+        filename=file_name,
+    ...<9 lines>...
+        processing_started_at=datetime.now(timezone.utc)
+    )
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/pydantic/main.py", line 253, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 3 validation errors for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.1
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_jaydevd@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+role_permissions.2
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vrajm@zignuts.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+2025-09-10 14:58:51,032 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:315 - Error processing file unknown: 1 validation error for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 275, in process_connector_standalone
+    doc = StandardizedDocument(
+        filename=file_name,
+    ...<9 lines>...
+        processing_started_at=datetime.now(timezone.utc)
+    )
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/pydantic/main.py", line 253, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for StandardizedDocument
+role_permissions.0
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='onedrive_vraj3682@outlook.com', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.11/v/int_parsing
+2025-09-10 15:11:53,760 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:484 - Error fetching users for file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: 'dict' object has no attribute 'append'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 478, in get_file_users
+    all_roles.append(all_roles[role])
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'append'
+2025-09-10 15:11:53,764 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:437 - Error processing file 915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406: not enough values to unpack (expected 2, got 0)
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 396, in standarized_files
+    user_permission,role_permissions = self.get_file_users(userid,driveid,fileid)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 2, got 0)
+2025-09-10 15:42:29,076 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1145 - Unexpected connection error: Invalid tenant_id format; must be a valid UUID
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 1118, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        test_mode=self.test_mode
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 94, in __init__
+    self._validate_init_params()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 108, in _validate_init_params
+    raise ValueError("Invalid tenant_id format; must be a valid UUID")
+ValueError: Invalid tenant_id format; must be a valid UUID
+2025-09-10 15:42:29,076 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:44:01,713 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1145 - Unexpected connection error: Invalid tenant_id format; must be a valid UUID
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 1118, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        test_mode=self.test_mode
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 94, in __init__
+    self._validate_init_params()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 108, in _validate_init_params
+    raise ValueError("Invalid tenant_id format; must be a valid UUID")
+ValueError: Invalid tenant_id format; must be a valid UUID
+2025-09-10 15:44:01,714 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:44:18,132 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:176 - Error decoding PFX certificate from base64: Incorrect padding
+2025-09-10 15:44:18,133 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1139 - Authentication failed: Invalid base64-encoded PFX certificate
+2025-09-10 15:44:18,133 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:45:49,302 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:178 - Error decoding PFX certificate from base64: Incorrect padding
+2025-09-10 15:45:49,303 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1141 - Authentication failed: Invalid base64-encoded PFX certificate
+2025-09-10 15:45:49,303 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:52:10,141 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1098 - Unexpected connection error: Invalid tenant_id format; must be a valid UUID
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 1072, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        test_mode=self.test_mode
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 94, in __init__
+    self._validate_init_params()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 111, in _validate_init_params
+    raise ValueError("Invalid tenant_id format; must be a valid UUID")
+ValueError: Invalid tenant_id format; must be a valid UUID
+2025-09-10 15:52:10,142 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:53:27,862 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1098 - Unexpected connection error: Invalid tenant_id format; must be a valid UUID
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 1072, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        test_mode=self.test_mode
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 94, in __init__
+    self._validate_init_params()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 111, in _validate_init_params
+    raise ValueError("Invalid tenant_id format; must be a valid UUID")
+ValueError: Invalid tenant_id format; must be a valid UUID
+2025-09-10 15:53:27,862 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 15:55:00,929 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:177 - Error decoding PFX certificate from base64: Incorrect padding
+2025-09-10 15:55:00,929 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1092 - Authentication failed: Invalid base64-encoded PFX certificate
+2025-09-10 15:55:00,929 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 16:15:52,597 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:177 - Error decoding PFX certificate from base64: Incorrect padding
+2025-09-10 16:15:52,597 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1092 - Authentication failed: Invalid base64-encoded PFX certificate
+2025-09-10 16:15:52,597 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 16:18:38,097 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:312 - Unexpected connection error: Invalid tenant_id format; must be a valid UUID
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 286, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        test_mode=self.test_mode
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 94, in __init__
+    self._validate_init_params()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 111, in _validate_init_params
+    raise ValueError("Invalid tenant_id format; must be a valid UUID")
+ValueError: Invalid tenant_id format; must be a valid UUID
+2025-09-10 16:18:38,097 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector
+2025-09-10 16:18:48,515 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 16:18:50,704 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 16:18:54,922 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 16:18:54,923 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:18:54,923 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:264 - Failed to retrieve site users: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 251, in get_site_users
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 16:22:14,621 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:22:17,653 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:22:23,042 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:22:23,044 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:22:23,044 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:22:27,654 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:02,793 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:05,605 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:10,371 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:10,371 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:23:10,372 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:14,692 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:17,577 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:22,515 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:22,515 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:23:22,515 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:54,432 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:23:57,163 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:02,533 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:02,533 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:24:02,534 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:06,294 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:09,249 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:14,644 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:14,646 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:24:14,647 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:18,218 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:21,038 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:25,939 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:25,939 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:24:25,939 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:33,726 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:36,421 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:41,481 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:41,482 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:24:41,482 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:42,290 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:46,231 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:51,238 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:51,242 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:24:51,242 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:54,785 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:24:57,605 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:02,452 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:02,454 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:25:02,454 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:03,255 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:06,239 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:10,903 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:25:10,905 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:25:10,905 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:15,040 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:18,256 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:24,046 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:24,046 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:31:24,047 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:27,335 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:30,568 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:35,355 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:35,356 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:31:35,356 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:38,884 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:41,960 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:46,647 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:46,647 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:31:46,647 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:52,241 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:54,919 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:59,753 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:31:59,754 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:31:59,754 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:00,665 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:03,706 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:08,384 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:08,387 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:32:08,387 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:11,345 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:14,099 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:20,071 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:20,073 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:32:20,073 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:20,803 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:23,720 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:28,805 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:32:28,805 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:32:28,806 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:352 - ERROR fetching shared folder contents: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 338, in _fetch_shared_folder_contents
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 403 Client Error: Forbidden for url: https://graph.microsoft.com/v1.0/users/31bf8af35d3a1db7/drives/f09cc4d391d7d7d4/items/F09CC4D391D7D7D4!se9b91faab97b4ceda6413ef8a1242651/children
+2025-09-10 16:43:31,611 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:43:35,028 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:43:40,327 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:43:40,328 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:43:40,328 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:324 - ERROR in fetch_all_files_for_user: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 280, in fetch_all_folders_files_for_user
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:48:54,323 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:48:57,623 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:49:03,225 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 16:49:03,226 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 16:49:03,227 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:324 - ERROR in fetch_all_files_for_user: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 280, in fetch_all_folders_files_for_user
+    response = self._make_request(url)
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 84, in wrapper
+    raise last_exception
+  File "/Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py", line 76, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 145, in _make_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drive/items/root/children
+2025-09-10 17:27:41,450 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:348 - Error processing connector OneDrive Connector: 'int' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 419, in standarized_files
+    driveid = file.get('remoteItem', {}).get('parentReference', {}).get('driveId') if file.get('remoteItem') else file.get('parentReference', {}).get('driveId')
+                                                                                      ^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 160, in process_connector_standalone
+    browse_result = connector.browse_files_sync()
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 580, in browse_files_sync
+    return {"files": self._integration.browse_files_sync(file_queue) ,"groups": []}
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 405, in browse_files_sync
+    standard_format_files = self.standarized_files(all_tenant_files)
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 465, in standarized_files
+    logger.error(f"Error processing file {file.get('id')}: {str(e)}", exc_info=True)
+                                          ^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+2025-09-10 18:42:41,904 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:88 - Error decoding PFX certificate from base64: Incorrect padding
+2025-09-10 18:42:41,904 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:126 - Error getting access token: Invalid base64-encoded PFX certificate
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 85, in _get_access_token
+    pfx_data = base64.b64decode(self.certificate_base64)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 89, in _get_access_token
+    raise ValueError("Invalid base64-encoded PFX certificate") from decode_error
+ValueError: Invalid base64-encoded PFX certificate
+2025-09-10 18:42:41,905 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:348 - Error processing connector OneDrive Connector: Invalid base64-encoded PFX certificate
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 85, in _get_access_token
+    pfx_data = base64.b64decode(self.certificate_base64)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/base64.py", line 88, in b64decode
+    return binascii.a2b_base64(s, strict_mode=validate)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+binascii.Error: Incorrect padding
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py", line 114, in process_connector_standalone
+    if not connector.connect():
+           ~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 556, in connect
+    self._integration = OneDriveIntegration(
+                        ~~~~~~~~~~~~~~~~~~~^
+        tenant_id=self.tenant_id,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        certificate_base64=self.certificate_base64
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 70, in __init__
+    self.access_token = self._get_access_token()
+                        ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 89, in _get_access_token
+    raise ValueError("Invalid base64-encoded PFX certificate") from decode_error
+ValueError: Invalid base64-encoded PFX certificate
+2025-09-10 18:43:05,265 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:299 - Failed to retrieve site users: Expecting ',' delimiter: line 1 column 353 (char 352)
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 976, in json
+    return complexjson.loads(self.text, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 293, in get_site_users
+    data = response.json()
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 980, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+2025-09-10 18:48:11,572 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:299 - Failed to retrieve site users: Expecting ',' delimiter: line 1 column 353 (char 352)
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 976, in json
+    return complexjson.loads(self.text, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 293, in get_site_users
+    data = response.json()
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 980, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+2025-09-10 18:49:17,053 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:299 - Failed to retrieve site users: Expecting ',' delimiter: line 1 column 353 (char 352)
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 976, in json
+    return complexjson.loads(self.text, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/json/decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py", line 293, in get_site_users
+    data = response.json()
+  File "/Users/ztlab141/Desktop/Outlook Connector/venv/lib/python3.13/site-packages/requests/models.py", line 980, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting ',' delimiter: line 1 column 353 (char 352)
+2025-09-10 18:53:38,597 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:282 - HTTP error 401 for URL: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:38,598 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:40,865 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:282 - HTTP error 401 for URL: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:40,866 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:45,448 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:282 - HTTP error 401 for URL: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:45,453 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:79 - Request failed: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:45,453 - shared_utils.connector_models - ERROR - /Users/ztlab141/Desktop/Outlook Connector/shared_utils/connector_models.py:83 - Failed after 3 attempts
+2025-09-10 18:53:45,453 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:307 - Connection test error: 401 Client Error: Unauthorized for url: https://graph.microsoft.com/v1.0/me
+2025-09-10 18:53:45,453 - connectors.onedrive - ERROR - /Users/ztlab141/Desktop/Outlook Connector/connectors/onedrive.py:1042 - OneDrive connection test failed!
+2025-09-10 18:53:45,454 - __main__ - ERROR - /Users/ztlab141/Desktop/Outlook Connector/file_intake_service/main.py:115 - Failed to connect to connector: OneDrive Connector

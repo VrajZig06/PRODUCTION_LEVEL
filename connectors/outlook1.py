@@ -39,7 +39,7 @@ logger = configure_logger(__name__)
 class OutlookIntegration:
 
     # Take Tenant Id and Client Id and Client Secret as Optional Field for Testing
-    def __init__(self, tenant_id: Optional[str] = "tenant_id", client_id: Optional[str] = "ClientId", certificate_base64: Optional[str] = "123", certificate_password: Optional[str] = "123"):
+    def __init__(self, tenant_id: str, client_id: str, certificate_base64: str, certificate_password: str):
         # Connector Type
         self.connector_type = "outlook"
         self.name = f"Outlook Connector"
@@ -48,7 +48,7 @@ class OutlookIntegration:
         self.microsoft_graph_url = "https://graph.microsoft.com/v1.0" 
 
         # Mode is for Testing
-        self.test_mode = True
+        self.test_mode = False
 
         # Authentication parameters
         self.tenant_id = tenant_id
@@ -78,7 +78,7 @@ class OutlookIntegration:
 
             if self.test_mode:
                 logger.info("Test mode enabled - returning dummy access token")
-                return """EwBYBMl6BAAUBKgm8k1UswUNwklmy2v7U/S+1fEAARJ3IGToVlKGcWy7q1DND2yUmI3u++DWdWiOYc7RZB2U+z9bGoW9SyA+MsredyQ0BtIg4cEjfilxx6MICOSdfj7fRObqWv1B8Ww1SiQON+Jy7YX/HDk2VU34rZhmfQVfmWQSdsnwkrEIyiSfuecptpRfcwEC4i73/XjzmDJZRXOoVZGqP/IvB8wuTt8dPRMoCrgnL8ta8wH2hE3bh3frys8fQbQT0Zc//eRLIXbQikJCVuwxAeQjz9r30c8R1Eq4f3/DYMUTS6AqD498Dfz1r67k80VgFWT2Z0I5emWn+GmXC7vb/AfKMmxu3qI9piqfEH35z+4wuozKAfvNYofs1QwQZgAAEFlxpZs3f07sqmveO/aJW38gA4CPlZ8w/YHvykq51WS4GeEKlkJb4LS0vN0JXMnX+Ha5BWxzpafaWTxsLd4RZkB9PVrbc99D4XaSr/6rXvGE8Op02yvdh//ttt9Azsog6hIqzVaMqRgfnp+WMreNMOg5Hm80KKK+S5wboE4QJM/hjEQwxZ5CvG7DtTa2yK0T2M/HHWVUfxV5/JqvKcNm68gO1J0dqeJwJp/QvYoK9k3ZTwVagp09FlKZ+kXofJxM3zD7DSne05qZbClNw6OsME7q5DPrOIyB8QuKvPpGBVCYN3tOi8bG10IpRFO+f1DrywFe+bcv4eT2GbR29PWBm+/qditFImmvD+PB7xRCDxNoUvLuQllsGHegSaHtLWwbIu/QbFC3OAWdBC8z//2rop8WkbqXhA2B4mFquL8Zc3ghY0Z5tzX0pfWBAQaQZ+bBnk/Y5QID8vANvuAo0nuUFaJrAd1MHoNJc6qmXCaPIr32mL89XOAqF/8NFICf2HTKHAHONHybQQtFKSJIPiY1K0I/OhbOs+8nJN48PUtX2D2c7LieP9M1BpX9g70Rf0c7jCQRfEgKwhxKd9OUYVvT9A+RFzRGTNFPoEPCwN0bP6sSdaTIjXYfFie/D+Dag9SM2GRQVzVMqqEDqkWoyyQJjgnoZeuSbVgD1SwU3/BoIziZykwd4pVu33284X64f44fJeB8RvNCLaVzaMDZvNh25xYpkDngUfjYPY8yfiD3lxboczoFXnvVH5jbMyr769KA2aHnSqQrGvkrkDlRabjJrTZV2/FpMJD/xm8UnTmge/f4zDKcm24Skda0aDzdkNIBHJah94GbTNCGIoD94aNE2t1p3wOlHSEK0F9mwkOAFXnPudcqWwas8yKvOZ80Nq9vRUt7+5LO24uBBsyLjBBJIOtPynDFLdztGQ/qJ+kAWkrvLqTrBojIVJbI8u6qRS7vrr9btvRsPJgbKvD9nrwT2efDJ+iXocQVXodzyRuDg5Hi1RXrpde+DMOhyHwCrZe99VnENeBFRTAWYde7/anFqGmH+Y2ZuDwoRut6jTBDUSJPAI5ADc6CPpr0uvvCbyPf8h9DXQM="""
+                return """EwBYBMl6BAAUBKgm8k1UswUNwklmy2v7U/S+1fEAAY6sv+HxtCOog+oIkU/F/Bga+c5nziDeoQqV2siIpXeCOHdUDfKjJ3DWFIx6lWb0L9LZfDHuBHPF1kTovQFlJsbcoJvwMaO73lM+nyejaIvi/AoSkQROHoJqpfOXgxz+DvoEAcOfpwXFf8eqKpqkf9WGJ6OLkePmNToWTGnet5UOdtAQzRrx81/ohh6+NLopac34huZdVzwDnj/RMLb/4YyKrj2GpocfKr0GQ/fRwgwRHkLB3L6fn1tR5pf5+6u9V8XYlVzgQNs6ocqNKX4ubARVkAQkoGbu4KP0kq4laa+/vYCAcasTfvX1bkwMnTv+4kBaPE69YWQcUahPhwqKjJgQZgAAEAV9G4++5MWyark09xTyNmUgAxP/JVdzFB2uwMHuE3DvKGRmQBpv70v7jjP06SNwQc6jk3qL0otPcvGOhPcIjMJQNnnS3NyNiXMZbVvIA+GyMn2y8EZ9IgCYrvWcVZeoM8N1jEh38/hqaLbOs0/lgX8I9rPuvJvGkOYbIdcTeta8Kz2AqUKHEEqmY/qgPzmcAdCfv9YI/XadcU3ZWE8mc0OOuStsQVvHwR9B52g5JatiW6CnYTZBnjSDGtuEOVRGg1bR40dYEVHRC5nMofvJczy0rTrxpbJJ79aB93DnQqpEqH1ofSuFcGwXEK9038wLlhFFZ1ej8n67KLEr0L0cPLcjf63aHABdBrjR2IS40tPOJgxNNBmv1ICqeypIgGCsojbSKPaliaB4dsGNiUlnbJctAzi11ifNMF+gw62E2suI9eHfVjmfxY+saBrDS5c7imOHnzx7TrfnDlmu0XBw51PIxMtwMpCu3A3bYgHh+GYLYmWO3t8DE84LkKgf1uSpnXGvJUuXmczBxO0mLKvZ5CQK7qdz/YxA2d38uSdeGguWQICB68O43JkNP+wIh/XR/FfU80EvolVhewbJoqM7dc4NnVu0kgUJzxo9mXY5asK5Zq961fsGclHTG2lZMZ5cKA2sx35vobEhbpbovMPebrHtb11PAnnGtwPim7OwzK1Vbuuna9w1t6JSpbCM30fWUdlUX9z02qv3jupY//sHsdL4BJmJN0KAf9YaQ72JU/a3OasXrM8SzyNX1++sWoZrK2EkdxnTbK0TtVZTmcWWjBLvtllyTTZCt+t+mrELPkvScgk+3OTh5xVpfC+yXPU+oBNtmlkGhTKQ+W2KJOsXR7vHE7EmgBvl3ndLK3Pn5XAUzdy6TRxtsEqmApLsUH+7K5ueOgGqnDYCX1vwcLfxhmUQOfJNZhMB3aUuUwaRD3GOzfJTG0iClDAWavC4B/BRTcoHqzXr+D85UT3rDYwU1cNztxwpnjHBNjzwt3MO+WrYEGR1KXv1FJJ6/HNGZfyStepf7gz3NsbFYtoxnmOps0WpJ+33WUwFCxgaO0adlKv9EgrRUpTi6T/mX1LVSc9Zn64ZXQM="""
 
             # Decode the base64 PFX data
             try:
@@ -131,7 +131,7 @@ class OutlookIntegration:
             
         except Exception as e:
             logger.error(f"Error getting access token: {str(e)}", exc_info=True)
-            raise
+            raise RuntimeError("Failed to obtain access token") from e
         
     # Method : Make Request with Retry Logic
     @retry_on_error(max_retries=3, initial_delay=1)
@@ -211,11 +211,10 @@ class OutlookIntegration:
     def download_file_sync(self, file_path: str) -> Optional[bytes]:
         """Synchronous wrapper for download_file"""
         try:
-
-            if file_path is "Not Applicable":
+            if file_path is None:
+                logger.warning("File path is None, cannot download file.")
                 return b""
-            
-            
+
             response = self._make_request(file_path)
             response.raise_for_status()
             return response.content # raw file byte
@@ -305,7 +304,7 @@ class OutlookIntegration:
 
         except Exception as e:
             logger.error(f"Error fetching app permissions: {str(e)}", exc_info=True)
-            raise
+            raise RuntimeError("Failed to fetch app permissions") from e
 
     # Method : Fetch all Messages which in sameconversations
     def get_all_messages_from_same_conversations(self,user_id:str,conv_id:str):
@@ -419,7 +418,7 @@ class OutlookIntegration:
       
       except Exception as e:
           logger.error(f"Error fetching app permissions: {str(e)}", exc_info=True)
-          raise
+          raise RuntimeError("Failed to fetch app permissions") from e
         
     # Method : Download Attachments from message
     def download_attachments(self,msg_id:str,user_id:str,attachment_id:str):
@@ -433,7 +432,7 @@ class OutlookIntegration:
         
         except Exception as e:
             logger.error(f"Failed to download attachment for message {msg_id}: {str(e)}", exc_info=True)
-            raise
+            raise RuntimeError("Failed to download attachment") from e
 
     # Method : Format the Mail ID 
     def format_mail_id(self, mail_id: str) -> str:

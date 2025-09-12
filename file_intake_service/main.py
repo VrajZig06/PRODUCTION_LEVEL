@@ -16,7 +16,7 @@ from shared_utils.standard_document_model import StandardizedDocument, Processin
 from shared_utils.logging_config import configure_logger
 
 # Use mock SQL by default for testing
-USE_MOCK_SQL = os.getenv('USE_MOCK_SQL', 'true').lower() == 'false'
+USE_MOCK_SQL = os.getenv('USE_MOCK_SQL', 'true').lower() == 'true'
 
 if USE_MOCK_SQL:
     from shared_utils.MockSQLDatabaseUtils import (
@@ -29,7 +29,7 @@ if USE_MOCK_SQL:
     )
 else:
     # In production, this would import from the real SQLDatabaseUtils
-    from shared_utils.MockSQLDatabaseUtils import (
+    from shared_utils.SQLDatabaseUtils import (
         save_role_to_db, 
         save_roles_batch_to_db, 
         get_roles_by_origin,
@@ -448,7 +448,7 @@ Examples:
                 certificate_password="cert_password"
             )
         elif args.connector == 'onedrive':
-            from connectors.onedrive import OnedriveConnector
+            from connectors.onedrive1 import OnedriveConnector
             connector = OnedriveConnector(**config)
         # Add other connectors as needed
     else:

@@ -1,0 +1,63 @@
+{
+  "execution_metadata": {
+    "connector_type": "onedrive",
+    "connector_name": "OneDrive Connector",
+    "execution_time": "2025-09-10T11:28:25.856411+00:00",
+    "total_files": 1,
+    "total_groups": 0,
+    "processing_duration_seconds": 15.579911,
+    "files_processed": 1,
+    "supports_groups": false
+  },
+  "discovered_roles": [],
+  "standardized_documents": [
+    {
+      "file_source_path": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content",
+      "filename": "Breeding Scenarios.pdf",
+      "content_hash": "83bb686633fc9d4d45fa3df866f209cb92e902795dea8c9958e9ea1e046f7c84",
+      "unique_document_id": "onedrive-https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content-83bb6866",
+      "origin": "onedrive",
+      "storage_id": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content-83bb6866",
+      "metadata": {
+        "file_id": "1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1",
+        "file_type": "application/pdf",
+        "created_by": "Test Test",
+        "created_date": "2025-09-10T11:18:36Z",
+        "last_modified_by": "Test Test",
+        "last_modified_date": "2025-09-10T11:18:36Z",
+        "size": 30966,
+        "web_url": "https://onedrive.live.com?cid=1d60a1999347a2cd&id=1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1",
+        "parent_folder_id": "1D60A1999347A2CD!s5c4dd40b70224b41ab8305d0554c5bbc",
+        "parent_folder_path": "/drive/root:/Test VRAJ",
+        "role_permissions": {
+          "vraj52521@outlook.com": [
+            "owner"
+          ]
+        },
+        "user_id": "1d60a1999347a2cd",
+        "drive_id": "1d60a1999347a2cd"
+      },
+      "user_permissions": [
+        "vraj52521@outlook.com"
+      ],
+      "role_permissions": [
+        1,
+        2,
+        3
+      ],
+      "processing_stage": "intake_complete",
+      "processing_mode": "permission_update_only",
+      "processing_started_at": "2025-09-10 11:28:24.150173+00:00",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-10T11:28:24.151985",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "permissions_changed"
+    }
+  ]
+}

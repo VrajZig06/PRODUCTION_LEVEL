@@ -1,0 +1,113 @@
+{
+  "execution_metadata": {
+    "connector_type": "onedrive",
+    "connector_name": "OneDrive Connector",
+    "execution_time": "2025-09-11T04:32:48.443608+00:00",
+    "total_files": 2,
+    "total_groups": 0,
+    "processing_duration_seconds": 19.967576,
+    "files_processed": 2,
+    "supports_groups": false
+  },
+  "discovered_roles": [],
+  "standardized_documents": [
+    {
+      "file_source_path": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content",
+      "filename": "Breeding Scenarios.pdf",
+      "content_hash": "83bb686633fc9d4d45fa3df866f209cb92e902795dea8c9958e9ea1e046f7c84",
+      "unique_document_id": "onedrive-https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content-83bb6866",
+      "origin": "onedrive",
+      "storage_id": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content-83bb6866",
+      "metadata": {
+        "file_id": "1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1",
+        "file_type": "application/pdf",
+        "created_by": "Test Test",
+        "created_date": "2025-09-10T11:18:36Z",
+        "last_modified_by": "Test Test",
+        "last_modified_date": "2025-09-10T11:18:36Z",
+        "size": 30966,
+        "web_url": "https://onedrive.live.com?cid=1d60a1999347a2cd&id=1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1",
+        "parent_folder_id": "1D60A1999347A2CD!s5c4dd40b70224b41ab8305d0554c5bbc",
+        "parent_folder_path": "/drive/root:/Test VRAJ",
+        "role_permissions": {
+          "vraj52521@outlook.com": [
+            "owner"
+          ]
+        },
+        "user_id": "1d60a1999347a2cd",
+        "user_email": "vraj52521@outlook.com",
+        "drive_id": "1d60a1999347a2cd",
+        "is_shared": false,
+        "download_url": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s33cb13b5f44c472bb6aeeeb78f78c9c1/content"
+      },
+      "user_permissions": [
+        "vraj52521@outlook.com"
+      ],
+      "role_permissions": [
+        3
+      ],
+      "processing_stage": "intake_complete",
+      "processing_mode": "permission_update_only",
+      "processing_started_at": "2025-09-11 04:32:46.778259+00:00",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-11T04:32:46.780232",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "permissions_changed"
+    },
+    {
+      "file_source_path": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2/content",
+      "filename": "Getting started with OneDrive.pdf",
+      "content_hash": "271415a6d9a99a40f82286f41f425cde9e195ff1eff681d37385b5729dd254fc",
+      "unique_document_id": "onedrive-https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2/content-271415a6",
+      "origin": "onedrive",
+      "storage_id": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2/content-271415a6",
+      "metadata": {
+        "file_id": "1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2",
+        "file_type": "application/pdf",
+        "created_by": "Test Test",
+        "created_date": "2025-09-10T11:15:29Z",
+        "last_modified_by": "Test Test",
+        "last_modified_date": "2025-09-10T11:15:29Z",
+        "size": 1053417,
+        "web_url": "https://onedrive.live.com?cid=1d60a1999347a2cd&id=1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2",
+        "parent_folder_id": "1D60A1999347A2CD!sea8cc6beffdb43d7976fbc7da445c639",
+        "parent_folder_path": "/drive/root:",
+        "role_permissions": {
+          "vraj52521@outlook.com": [
+            "owner"
+          ]
+        },
+        "user_id": "1d60a1999347a2cd",
+        "user_email": "vraj52521@outlook.com",
+        "drive_id": "1d60a1999347a2cd",
+        "is_shared": false,
+        "download_url": "https://graph.microsoft.com/v1.0/users/1d60a1999347a2cd/drives/1d60a1999347a2cd/items/1D60A1999347A2CD!s600cf6c485494791b583332254f7e2a2/content"
+      },
+      "user_permissions": [
+        "vraj52521@outlook.com"
+      ],
+      "role_permissions": [
+        3
+      ],
+      "processing_stage": "intake_complete",
+      "processing_mode": "permission_update_only",
+      "processing_started_at": "2025-09-11 04:32:48.443208+00:00",
+      "processing_errors": [],
+      "stage_history": [
+        {
+          "stage": "intake_complete",
+          "timestamp": "2025-09-11T04:32:48.443476",
+          "previous_stage": "intake",
+          "service": "file_intake_service"
+        }
+      ],
+      "document_status": "permissions_changed"
+    }
+  ]
+}
