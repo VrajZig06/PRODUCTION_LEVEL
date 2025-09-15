@@ -34,31 +34,6 @@ from shared_utils.connector_models import BaseConnector,retry_on_error
 
 logger = configure_logger(__name__)
 
-# Custom decorator for token refresh
-def token_refresh_required(func):
-    """Decorator to handle token refresh on 401 errors"""
-    @wraps(func)
-    def wrapper(self, *args, **kwargs):
-        max_retries = 2
-        for attempt in range(max_retries):
-            try:
-                return func(self, *args, **kwargs)
-            except requests.exceptions.HTTPError as e:
-                if e.response.status_code == 401 and attempt < max_retries - 1:
-                    logger.warning(f"Token expired (401), refreshing token. Attempt {attempt + 1}/{max_retries}")
-                    self._refresh_access_token()
-                    continue
-                else:
-                    raise
-            except Exception as e:
-                if attempt < max_retries - 1:
-                    logger.warning(f"Request failed, retrying. Attempt {attempt + 1}/{max_retries}. Error: {str(e)}")
-                    continue
-                else:
-                    raise
-        return None
-    return wrapper
-
 # TeamIntegration Class 
 class TeamIntegration:
     def __init__(self,  tenant_id: str, client_id: str, certificate_base64: str, certificate_password: str):
@@ -91,7 +66,6 @@ class TeamIntegration:
             if not self.certificate_password : missing_vars.append("certificate_password")
             raise ValueError(f"Missing required parameters for OutlookIntegration: {', '.join(missing_vars)}")
 
-
     # Get Access Token
     def _get_access_token(self):
         """Obtains an access token using certificate-based authentication."""
@@ -99,7 +73,7 @@ class TeamIntegration:
 
             if self.test_mode:
                 logger.info("Test mode enabled - returning dummy access token")
-                return """EwBYBMl6BAAUBKgm8k1UswUNwklmy2v7U/S+1fEAAY6sv+HxtCOog+oIkU/F/Bga+c5nziDeoQqV2siIpXeCOHdUDfKjJ3DWFIx6lWb0L9LZfDHuBHPF1kTovQFlJsbcoJvwMaO73lM+nyejaIvi/AoSkQROHoJqpfOXgxz+DvoEAcOfpwXFf8eqKpqkf9WGJ6OLkePmNToWTGnet5UOdtAQzRrx81/ohh6+NLopac34huZdVzwDnj/RMLb/4YyKrj2GpocfKr0GQ/fRwgwRHkLB3L6fn1tR5pf5+6u9V8XYlVzgQNs6ocqNKX4ubARVkAQkoGbu4KP0kq4laa+/vYCAcasTfvX1bkwMnTv+4kBaPE69YWQcUahPhwqKjJgQZgAAEAV9G4++5MWyark09xTyNmUgAxP/JVdzFB2uwMHuE3DvKGRmQBpv70v7jjP06SNwQc6jk3qL0otPcvGOhPcIjMJQNnnS3NyNiXMZbVvIA+GyMn2y8EZ9IgCYrvWcVZeoM8N1jEh38/hqaLbOs0/lgX8I9rPuvJvGkOYbIdcTeta8Kz2AqUKHEEqmY/qgPzmcAdCfv9YI/XadcU3ZWE8mc0OOuStsQVvHwR9B52g5JatiW6CnYTZBnjSDGtuEOVRGg1bR40dYEVHRC5nMofvJczy0rTrxpbJJ79aB93DnQqpEqH1ofSuFcGwXEK9038wLlhFFZ1ej8n67KLEr0L0cPLcjf63aHABdBrjR2IS40tPOJgxNNBmv1ICqeypIgGCsojbSKPaliaB4dsGNiUlnbJctAzi11ifNMF+gw62E2suI9eHfVjmfxY+saBrDS5c7imOHnzx7TrfnDlmu0XBw51PIxMtwMpCu3A3bYgHh+GYLYmWO3t8DE84LkKgf1uSpnXGvJUuXmczBxO0mLKvZ5CQK7qdz/YxA2d38uSdeGguWQICB68O43JkNP+wIh/XR/FfU80EvolVhewbJoqM7dc4NnVu0kgUJzxo9mXY5asK5Zq961fsGclHTG2lZMZ5cKA2sx35vobEhbpbovMPebrHtb11PAnnGtwPim7OwzK1Vbuuna9w1t6JSpbCM30fWUdlUX9z02qv3jupY//sHsdL4BJmJN0KAf9YaQ72JU/a3OasXrM8SzyNX1++sWoZrK2EkdxnTbK0TtVZTmcWWjBLvtllyTTZCt+t+mrELPkvScgk+3OTh5xVpfC+yXPU+oBNtmlkGhTKQ+W2KJOsXR7vHE7EmgBvl3ndLK3Pn5XAUzdy6TRxtsEqmApLsUH+7K5ueOgGqnDYCX1vwcLfxhmUQOfJNZhMB3aUuUwaRD3GOzfJTG0iClDAWavC4B/BRTcoHqzXr+D85UT3rDYwU1cNztxwpnjHBNjzwt3MO+WrYEGR1KXv1FJJ6/HNGZfyStepf7gz3NsbFYtoxnmOps0WpJ+33WUwFCxgaO0adlKv9EgrRUpTi6T/mX1LVSc9Zn64ZXQM="""
+                return """Dummy Token"""
 
             # Decode the base64 PFX data
             try:
@@ -193,6 +167,7 @@ class TeamIntegration:
         
     # Method : Microsoft Teams Groups
     def support_group(self):
+        logger.info("Microsoft Teams doesn't Support Groups.")
         return False
     
     # Method : Connect 
