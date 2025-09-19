@@ -193,7 +193,7 @@ class OutlookIntegration:
             return True
 
         try:
-            url = f"{self.microsoft_graph_url}/me" if not self.app_permission else f"{self.microsoft_graph_url}/users?$top=1"
+            url = f"{self.microsoft_graph_url}/users?$top=1"
             response = self._make_request(url)
             return response
         except OutlookAPIError as oe:

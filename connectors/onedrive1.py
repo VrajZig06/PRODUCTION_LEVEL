@@ -15,10 +15,12 @@ import time
 from queue import Queue
 from functools import wraps
 from urllib.parse import urlparse, quote
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import Lock
 
 import jwt
 
-from typing import Dict, Optional, List, BinaryIO, Union, Literal
+from typing import Dict, Optional, List, BinaryIO, Union, Literal, Set, Tuple
 from pydantic import Field
 
 # Authentication imports
@@ -30,17 +32,22 @@ from cryptography.hazmat.backends import default_backend
 # Shared utility imports
 from shared_utils.standard_document_model import StandardizedDocument
 from shared_utils.logging_config import configure_logger
-from shared_utils.connector_models import BaseConnector,retry_on_error
+from shared_utils.connector_models import BaseConnector, retry_on_error
 
 logger = configure_logger(__name__)
 
 class OneDriveIntegration:
-    # Take Tenant Id, Client Id, Certificate_base64, Certificate_password
-    def __init__(self,tenant_id: Optional[str] = "tenant_id", client_id: Optional[str] = "ClientId", certificate_base64: Optional[str] = "123", certificate_password: Optional[str] = "123"):
+    """
+    Optimized OneDrive Integration with enhanced error handling, performance improvements,
+    and comprehensive edge case coverage.
+    """
+    
+    def __init__(self, tenant_id: Optional[str] = "tenant_id", client_id: Optional[str] = "ClientId", 
+                 certificate_base64: Optional[str] = "123", certificate_password: Optional[str] = "123"):
 
         # Connector Type
         self.connector_type = "onedrive"
-        self.name = "Onedrive Connector"
+        self.name = "OneDrive Connector"
 
         # Microsoft URL
         self.microsoft_graph_url = "https://graph.microsoft.com/v1.0"
@@ -54,33 +61,85 @@ class OneDriveIntegration:
         self.certificate_base64 = certificate_base64
         self.certificate_password = certificate_password
 
-        # Validate all constructor attributes
-        if not all([self.tenant_id, self.client_id, self.certificate_base64,self.certificate_password ]):
-            missing_vars = []
-            if not self.tenant_id: missing_vars.append("tenant_id")
-            if not self.client_id: missing_vars.append("client_id")
-            if not self.certificate_base64: missing_vars.append("certificate_base64")
-            if not self.certificate_password: missing_vars.append("certificate_password")           
-            raise ValueError(f"Missing required parameters for OutlookIntegration: {', '.join(missing_vars)}")
+        # Thread safety
+        self._token_lock = Lock()
+        self._token_expires_at = None
+        self._access_token = None
         
-         # Access token
+        # Performance settings
+        self.max_workers = 5  # For parallel processing
+        self.max_file_size = 100 * 1024 * 1024  # 100MB limit
+        self.chunk_size = 1024 * 1024  # 1MB chunks
+        
+        # Rate limiting
+        self.request_delay = 0.1  # 100ms between requests
+        self.last_request_time = 0
+
+        # Validate all constructor attributes only if not in test_mode
+        if not self.test_mode:
+            self._validate_parameters()
+        
+        # Access token
         self.access_token = self._get_access_token()
 
         # App Permission
         self.app_permission = self._app_permission(self.access_token)
 
-    # Get Access Token by OAUTH2.0 with Certificate Based Authentication
+    def _validate_parameters(self):
+        """Validate constructor parameters with detailed error messages."""
+        if not all([self.tenant_id, self.client_id, self.certificate_base64, self.certificate_password]):
+            missing_vars = []
+            if not self.tenant_id: 
+                missing_vars.append("tenant_id")
+            if not self.client_id: 
+                missing_vars.append("client_id")
+            if not self.certificate_base64: 
+                missing_vars.append("certificate_base64")
+            if not self.certificate_password: 
+                missing_vars.append("certificate_password")
+            
+            error_msg = f"Missing required parameters for OneDriveIntegration: {', '.join(missing_vars)}"
+            logger.error(error_msg)
+            raise ValueError(error_msg)
+
+    def _rate_limit(self):
+        """Implement rate limiting to avoid throttling."""
+        current_time = time.time()
+        time_since_last = current_time - self.last_request_time
+        if time_since_last < self.request_delay:
+            time.sleep(self.request_delay - time_since_last)
+        self.last_request_time = time.time()
+
     def _get_access_token(self) -> str:
-        """Obtains an access token using certificate-based authentication."""
+        """
+        Obtains an access token using certificate-based authentication with enhanced error handling.
+        Implements token caching and refresh logic.
+        """
         try:
+            # Check if we have a valid cached token
+            with self._token_lock:
+                if (self._access_token and self._token_expires_at and 
+                    datetime.now().timestamp() < self._token_expires_at - 300):  # 5 min buffer
+                    return self._access_token
 
             if self.test_mode:
                 logger.info("Test mode enabled - returning dummy access token")
-                return """EwBYBMl6BAAUBKgm8k1UswUNwklmy2v7U/S+1fEAAYultorq0FQTs9jC5rInl2QAT/K/ZxdFS3N9GkK9aEbXSBfThkPJP85C6clQ9sFzvLOGQ7X0X6qgkS3wgrUki2hZ7rgWWkWEDJiMMmbLCwb7C+3QUTSpjYPo3VBMcKZtWcn4nHNHD+oJ8N/WH9ApS0rS1dD+IQvEGfp9ZejqwrUnkGsMACsrurGw+aK/ZPzsIjBRAxuonVJv4aKK2sLjBLBKOCGqIhyJ5zgQegOzzAa06hvly9jMHdvAzs5aRpGOWoh59Za9MqKFpGF4WSiMMyjdCA9mrlWZX/BvJ9jTT5cfFnbLXflIvHh60xUO7Ekmj1dKZOmzwf7zJWPw4jvmkysQZgAAEA5a7KJJL5PUgzb4PK06esMgA/rubJUyoifdsVOGj+db/K10jdtVz3zYIXUu8e7NZvfsuUsY7H9iXpvZbzo6V5ot7d4bI/4CseQmyPFY2dzDcg7NPt93smXnFuxBArKeI0LbCITghPZA+yYUUWqr2Ol99uNptKAS41jwvaOetePKgBMP1b3TuTGo4n6xPGhLrzbKbnBttaxF9W529Q1xFiyL2lZyfacAqigxwgVdKO+Hu6KzWcjDPZVWy+aQAbge2Mhcb7wWaaCvkHMwh/AJKd2+Pb3wBDeutUhbjVb9yerYD7WvS0m8OTyuLL5k7W+wU+v5SkbZdK6P2bS8gss23YG+Ukhj4DckDN7ziX5w87Sr+9S4EUh20YmKHSuKgOIA6aJ2RKFy2y6uZbAczPCi6ZluV6DQ33VP4M1kurvJwwxSFvgzBt9ZLcl68Q8YdCap+kn8NOq58A7Q1ZjaO/8IlYC9mTmshQ5f0LCBXwBrkasT+MZ+22VtseUFdqKs5qXLv49veMbf0FuLH0x1JF2Q2q4OVo5ltI3EJW7hQ+a6qxnBVJC0CptsX6N/Wt/49vtEBhK/qmKyfaGSsZNUeXMqk287peD5AmGuG+hXHIIhUSjhNiPsYDMPFSaFqWuKKnGJtteIg8plC93HuY2LXXQOZuU2u9+QYG7NEkRCfOla7HBMabLRI6weMzuRHkoi/1UEMvxhJ3GdmBKUSleLCWSXaUAeDCMO/ORR1+wJp+a9Ef4I7TH617R91MhK+cNtDNQSOngCxp6zeIa7HUj30uW1zxQdhZnNGkZfKTGIXxZTEJwQ8mvLK2o8+F2U+vX+BJIsv6WZaaJPIWs5y6YvzRuyFX/hmwlZ1OT7BXv68xGHGO3XlxtHq6t4idfEOS+ixgyHoHvNW2QAsR9OTcYHWwSfX0zLxj9C/64BvHgeanHBrYKw5NkIxWW4fUXfBtobIV/en1WvvvWIuNIZL1ahoLTyZsDT4EgUuLlOQJP8EzkcqZlNUy8kw0DrzwLrYLK7AAusVx+VYrwAiMAlY9uXKLfSio6T66y6hcN6q1TPz974Imb9UlAgt7woP82fAuTJRoQjuCYcXQM="""
+                dummy_token = """EwBIBMl6BAAUBKgm8k1UswUNwklmy2v7U/S+1fEAAYNVU0bnGWVpSF4CR7ha/PsDcHbJ2xynN1k2eBgz0aquc9dUCABlTd7o6QHfUjTulFSEDOLyaoJTm44Q8isWFSLSVJbKGbIZgZBY8XzJhuY1P4OJL/DwVKlwFrj9QavBwbI+JGtldMvdnHxl4dOAgfwCzDAlnH8lY/3uVMBesatnp0JqAYqhHneP/mQmPN9+A6QsgB2bT/kLaq0B3SNGTmZC+DZrJ4vbspAerU8Cd732X/uSqlpzYnbPcX2JN5BiHO38ZSIyxCW/8Z7pEMkaFcSXxd1DqWHMd4HJ59+yUHj7OkSmhCx1WQCSw2ZeVIPQzZh/mDHRzW/+KA2Nxh3nbiYQZgAAEE5Zg7N20FzBEhsDlbviXZsQAzGpiQE+k2MgflSXzg5KMsRyZ28QA5n51VhMgfCJRsorcdmedagf4P+gAs8xKJa3iyt8a5+hZUpiSIfVdHncGV8YSrHBtpFaeCHtN00yPf/z7ucmkPuBxkLfQbkveqRbgHogyazsU/gHdsfyUyRp1RftmNXtX825F6iJM6K5a8PcI7laTxjrn/PHkD+5Ue432rO5resZz8o6KmyLIMGx7CHtkxSAAaWTn1DLIDtCjhH7i6A/bX+p7eSC5FEn80D6BSAqk8nW10qa8T5gukWQecOVVEynn8zJc7GE8AqIIQBChi5jKuIeWY/F2maf+RJjXmpSugrJF2orXBhonucSjxD/xAh0BFpYD/CvI48lNlFfuCObk9Wgv+tUon4oe4XNE2bUXNOmfyuSExgXC+9RGOQLSWlhpTVP8Eet2xHKVSgFBy1odnB/m8+PjrNXdcR4TjQk/zbL2vIIexhhzkfiCfaHKpzshT2+i3zvsMg4EvG1Mxb1IS3M7yfRTEa1jyYAh5c23cJiOgmJ3nzqzxW1+yGfZPBW2RFgfpA8vb+scNgUtwvBQAYR0ZtvXdWcc+xkzXZ4LQzUA3dIJjSoVUp1189cyI5/BqIKOmjcW6qxn4v1/V+beHm05eY4WLxUlj/LM/X7fOfgT9al7gjdgaWZAUhB3xZR0b4lFUa/fVmy+vjIRr1k3QxOnGF3dX32KoDVy648g5J0crTwCk6Rq7Rdo4cVnq4GZ9Nw18JUc1CpCW2L2rSUQh1wZxVfzxG7KDARSlDQev/zQIdBnHjaXxCqT3geESe3UoPB6UcuXfRRNlyPx2U4YzmDQej28mdvYs8EWzyEbljXp4s9KAw7hnv45ibPkfy9SPNPjllDHR9YeRNzOVYYip4vXVJxcoGLYAHKhKsc9XcGUjx12Y8TjEWQ0rnLR/8QrnS89hTqNY+sR1Q3n4mKYg4K7OqRJBMtHP8jNSyYhUNIiFyyWaYGqmuYAqS+oltwiGQ5B+fOhZC0RjEjzY53Qbhwo2XbqF8tUyXY8gF2G3DCSJ+M/lC/FgpA2g9QAw=="""
+                with self._token_lock:
+                    self._access_token = dummy_token
+                    self._token_expires_at = datetime.now().timestamp() + 3600  # 1 hour
+                return dummy_token
+
+            # Validate certificate parameters
+            if not self.certificate_base64 or not self.certificate_password:
+                raise ValueError("Certificate and password are required for authentication")
 
             # Decode the base64 PFX data
             try:
-                # Decode base64 text to binary
+                if self.certificate_base64.startswith('data:'):
+                    # Handle data URL format
+                    self.certificate_base64 = self.certificate_base64.split(',')[1]
+                
                 pfx_data = base64.b64decode(self.certificate_base64)
                 logger.info("Successfully decoded PFX certificate from base64")
             except Exception as decode_error:
@@ -94,79 +153,169 @@ class OneDriveIntegration:
                     self.certificate_password.encode() if self.certificate_password else None,
                     default_backend()
                 )
+                
+                if not private_key or not certificate:
+                    raise ValueError("Failed to extract private key or certificate from PFX")
+                
                 logger.info("Successfully loaded certificate and private key from PFX data")
             except Exception as cert_error:
                 logger.error(f"Error loading certificate from PFX data: {str(cert_error)}")
                 raise ValueError("Invalid PFX certificate or password") from cert_error
             
             # Get certificate thumbprint and private key in PEM format
-            thumbprint = certificate.fingerprint(hashes.SHA1()).hex()
-            private_key_pem = private_key.private_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PrivateFormat.PKCS8,
-                encryption_algorithm=serialization.NoEncryption()
-            ).decode("utf-8")
+            try:
+                thumbprint = certificate.fingerprint(hashes.SHA1()).hex()
+                private_key_pem = private_key.private_bytes(
+                    encoding=serialization.Encoding.PEM,
+                    format=serialization.PrivateFormat.PKCS8,
+                    encryption_algorithm=serialization.NoEncryption()
+                ).decode("utf-8")
+            except Exception as pem_error:
+                logger.error(f"Error converting certificate to required format: {str(pem_error)}")
+                raise ValueError("Failed to process certificate") from pem_error
             
-            # Initialize MSAL client
-            authority = f"https://login.microsoftonline.com/{self.tenant_id}"
-            app = msal.ConfidentialClientApplication(
-                self.client_id,
-                authority=authority,
-                client_credential={
-                    "private_key": private_key_pem,
-                    "thumbprint": thumbprint,
-                }
-            )
+            # Initialize MSAL client with enhanced error handling
+            try:
+                authority = f"https://login.microsoftonline.com/{self.tenant_id}"
+                app = msal.ConfidentialClientApplication(
+                    self.client_id,
+                    authority=authority,
+                    client_credential={
+                        "private_key": private_key_pem,
+                        "thumbprint": thumbprint,
+                    }
+                )
+            except Exception as msal_error:
+                logger.error(f"Error initializing MSAL client: {str(msal_error)}")
+                raise ValueError("Failed to initialize authentication client") from msal_error
             
-            # Get token
+            # Get token with retry logic
             scope = ["https://graph.microsoft.com/.default"]
-            result = app.acquire_token_for_client(scopes=scope)
+            max_retries = 3
             
-            if "access_token" not in result:
-                raise Exception(f"Failed to acquire token: {result.get('error_description')}")
-            
-            return result["access_token"]
+            for attempt in range(max_retries):
+                try:
+                    result = app.acquire_token_for_client(scopes=scope)
+                    
+                    if "access_token" not in result:
+                        error_desc = result.get('error_description', result.get('error', 'Unknown error'))
+                        if attempt < max_retries - 1:
+                            logger.warning(f"Token acquisition attempt {attempt + 1} failed: {error_desc}")
+                            time.sleep(2 ** attempt)  # Exponential backoff
+                            continue
+                        else:
+                            raise Exception(f"Failed to acquire token after {max_retries} attempts: {error_desc}")
+                    
+                    # Cache the token
+                    with self._token_lock:
+                        self._access_token = result["access_token"]
+                        # Set expiration time (default 1 hour if not provided)
+                        expires_in = result.get("expires_in", 3600)
+                        self._token_expires_at = datetime.now().timestamp() + expires_in
+                    
+                    logger.info("Successfully acquired access token")
+                    return result["access_token"]
+                    
+                except Exception as token_error:
+                    if attempt < max_retries - 1:
+                        logger.warning(f"Token acquisition attempt {attempt + 1} failed: {str(token_error)}")
+                        time.sleep(2 ** attempt)
+                    else:
+                        raise
             
         except Exception as e:
             logger.error(f"Error getting access token: {str(e)}", exc_info=True)
             raise
 
-    # Method : Make Request with Retry Logic
     @retry_on_error(max_retries=3, initial_delay=1)
-    def _make_request(self, url: str, method: str = "GET") -> requests.Response:
-        """Makes an authenticated request to Outlook REST API."""
+    def _make_request(self, url: str, method: str = "GET", **kwargs) -> requests.Response:
+        """
+        Makes an authenticated request to Microsoft Graph API with enhanced error handling.
+        """
+        if not url:
+            raise ValueError("URL cannot be empty")
+            
+        # Rate limiting
+        self._rate_limit()
+        
         headers = {
             "Authorization": f"Bearer {self.access_token}",
             "Accept": "application/json",
-            "Content-Type": "application/json;odata=verbose"
+            "Content-Type": "application/json;odata=verbose",
+            "User-Agent": "OneDriveConnector/1.0"
         }
 
-        response = requests.request(method, url, headers=headers)
-        response.raise_for_status()
-        return response 
-    
-    # Method : Test Connection Method to Check wheteher connection is done or not
-    def test_connection(self):
-        """
-        Connect Method to check connection 
-        """
+        # Add custom headers if provided
+        if 'headers' in kwargs:
+            headers.update(kwargs.pop('headers'))
+
         try:
+            response = requests.request(method, url, headers=headers, timeout=30, **kwargs)
+            
+            # Handle specific status codes
+            if response.status_code == 401:
+                logger.warning("Access token expired, attempting to refresh")
+                self.access_token = self._get_access_token()
+                headers["Authorization"] = f"Bearer {self.access_token}"
+                response = requests.request(method, url, headers=headers, timeout=30, **kwargs)
+            elif response.status_code == 429:
+                # Rate limiting - extract retry-after header
+                retry_after = int(response.headers.get('Retry-After', 60))
+                logger.warning(f"Rate limited, waiting {retry_after} seconds")
+                time.sleep(retry_after)
+                response = requests.request(method, url, headers=headers, timeout=30, **kwargs)
+            elif response.status_code == 404:
+                logger.warning(f"Resource not found: {url}")
+                # Don't raise for 404s as they might be expected in some cases
+                return response
+            
+            response.raise_for_status()
+            return response
+            
+        except requests.exceptions.Timeout:
+            logger.error(f"Request timeout for URL: {url}")
+            raise
+        except requests.exceptions.ConnectionError:
+            logger.error(f"Connection error for URL: {url}")
+            raise
+        except requests.exceptions.HTTPError as e:
+            logger.error(f"HTTP error {e.response.status_code} for URL: {url}")
+            raise
+        except Exception as e:
+            logger.error(f"Unexpected error making request to {url}: {str(e)}")
+            raise
+
+    def test_connection(self) -> bool:
+        """Test connection with comprehensive validation."""
+        try:
+            if not self.access_token:
+                logger.error("No access token available")
+                return False
+                
             url = f"{self.microsoft_graph_url}/me"
             response = self._make_request(url)
-            return response.json()
+            
+            if response.status_code == 200:
+                user_info = response.json()
+                logger.info(f"Connection test successful for user: {user_info.get('displayName', 'Unknown')}")
+                return True
+            else:
+                logger.error(f"Connection test failed with status: {response.status_code}")
+                return False
+                
         except Exception as e:
-            logger.error(f"Error : {e}") 
+            logger.error(f"Connection test error: {e}")
             return False
-        
-    # Method : Fetch Permission from Access Token
-    def _app_permission(self, access_token) -> bool:
-        """
-        Decode an access token (JWT) and return app-only permissions (roles) or delegated scopes.
-        Returns:
-            dict: {"type": "app-only"/"delegated", "permissions": [...]}
-        """
 
+    def _app_permission(self, access_token: str) -> bool:
+        """
+        Enhanced permission detection with better error handling.
+        """
         if self.test_mode:
+            return False
+
+        if not access_token:
+            logger.error("No access token provided for permission check")
             return False
 
         try:
@@ -178,336 +327,687 @@ class OneDriveIntegration:
             # Decode JWT without verifying signature
             decoded = jwt.decode(access_token, options={"verify_signature": False})
 
+            # Check token validity
+            now = datetime.now().timestamp()
+            if 'exp' in decoded and decoded['exp'] < now:
+                logger.warning("Access token has expired")
+                return False
+
             # Check if token has roles (app-only) or scp (delegated)
             if "roles" in decoded and decoded["roles"]:
-                if "Mail.Read.All" in decoded["roles"]:
-                    # App-only token
-                    self.app_permission = True
-                    return True
-            else:
+                # App-only token
+                logger.info(f"App-only permissions detected: {decoded['roles']}")
+                return True
+            elif "scp" in decoded or "scope" in decoded:
                 # Delegated token
-                self.app_permission = False
+                scopes = decoded.get("scp", decoded.get("scope", "")).split()
+                logger.info(f"Delegated permissions detected: {scopes}")
+                return False
+            else:
+                logger.warning("No recognizable permissions found in token")
+                return False
 
+        except jwt.InvalidTokenError as e:
+            logger.error(f"Invalid JWT token: {str(e)}")
+            return False
         except Exception as e:
             logger.error(f"Error fetching app permissions: {str(e)}", exc_info=True)
-            return None
-        
-    # Get all roles of file
+            return False
+
     def _load_roles(self) -> Dict[str, int]:
+        """Load role mappings with validation."""
         roles = {
             "read": 1,
             "write": 2,
             "owner": 3
         }
         return roles
-    
-    # Method : Outlook doesn't supports any group
+
     def supports_groups(self) -> bool:
-        """Outlook supports fetching groups"""
+        """OneDrive doesn't support groups in the same way as SharePoint."""
         return False
-    
-    # Method : Outlook Connection
+
     def connect(self) -> bool:
-        """Connect to SharePoint - already done in __init__"""
-        return self.access_token is not None
-    
-    # Method : Get all files in Standarized Format
-    def browse_files_sync(self, file_queue: Optional[Queue] = None) -> Dict:
-        """Synchronous wrapper for browse_drive"""
-        return self.browse_files(file_queue)
-    
-    # Method : Downlaod all attachments content
-    def download_file_sync(self, file_path: str) -> Optional[bytes]:
-        """Synchronous wrapper for download_file"""
+        """Enhanced connection method with validation."""
         try:
-
-            if file_path == "Not Applicable":
-                return "No Content Found".encode('utf-8')
-
-            if file_path.endswith("/content"):
-                file_path = file_path
-            else:
-                file_path = file_path + "/content"
-
-            response = self._make_request(file_path)
-
-            # return bytes of attachment
-            return response.content # raw file byte
-        
+            is_connected = self.access_token is not None
+            if is_connected:
+                # Additional validation
+                connection_test = self.test_connection()
+                if not connection_test:
+                    logger.error("Connection validation failed")
+                    return False
+                    
+            return is_connected
         except Exception as e:
-            logger.error(f"Failed to download attachment for message {file_path}: {str(e)}", exc_info=True)
-            return None
-        
-    # Method : Fetch all Users if tenant or take signin user only.
-    def get_site_users(self):
+            logger.error(f"Connection error: {str(e)}")
+            return False
+
+    def get_site_users(self) -> List[Dict]:
         """
-        Fetch all Users available on Tenant.
+        Enhanced user fetching with better error handling and pagination.
         """
         try:
             all_users = []
 
-            if not self._app_permission(self.access_token):
+            if not self.app_permission:
+                # Delegated permissions - get current user only
                 url = f"{self.microsoft_graph_url}/me"
-                response = self._make_request(url)
-                all_users.append(response.json())
-                return all_users
-            else:
-                url = f"{self.microsoft_graph_url}/users"
-                while url:
+                try:
                     response = self._make_request(url)
-                    data = response.json()
-                    all_users.extend(data.get('value'))
-                    url = data.get("@odata.nextLink")
-                return all_users
-        
+                    if response.status_code == 200:
+                        user_data = response.json()
+                        if user_data:
+                            all_users.append(user_data)
+                        else:
+                            logger.warning("Empty user data received")
+                except Exception as e:
+                    logger.error(f"Error fetching current user: {str(e)}")
+                    
+            else:
+                # App permissions - get all users
+                url = f"{self.microsoft_graph_url}/users"
+                page_count = 0
+                max_pages = 1000  # Prevent infinite loops
+                
+                while url and page_count < max_pages:
+                    try:
+                        response = self._make_request(url)
+                        if response.status_code != 200:
+                            logger.warning(f"Failed to fetch users page {page_count + 1}")
+                            break
+                            
+                        data = response.json()
+                        users = data.get('value', [])
+                        
+                        if not users:
+                            logger.info(f"No users found on page {page_count + 1}")
+                            break
+                            
+                        all_users.extend(users)
+                        url = data.get("@odata.nextLink")
+                        page_count += 1
+                        
+                        logger.info(f"Fetched {len(users)} users from page {page_count}")
+                        
+                    except Exception as e:
+                        logger.error(f"Error fetching users page {page_count + 1}: {str(e)}")
+                        break
+                        
+                if page_count >= max_pages:
+                    logger.warning(f"Stopped fetching users after {max_pages} pages")
+
+            logger.info(f"Total users fetched: {len(all_users)}")
+            return all_users
+
         except Exception as e:
             logger.error(f"Failed to retrieve site users: {str(e)}", exc_info=True)
             return []
 
-
-        
-    # Method : Fetch all Folders for userid
-    def fetch_all_folders_files_for_user(self, userid: str, folderId: Optional[str] = "root", seen: Optional[dict] = None):
+    def fetch_all_folders_files_for_user(self, userid: str, folderId: Optional[str] = "root", 
+                                       seen: Optional[Set[str]] = None) -> List[Dict]:
+        """
+        Enhanced file fetching with better deduplication and error handling.
+        """
         try:
+            if not userid:
+                logger.warning("No userid provided")
+                return []
+                
             if seen is None:
-                seen = {}   # use dict {id: file_object} for deduplication
+                seen = set()
 
-            all_folders = []
+            all_files = []
+            processed_folders = set()  # Prevent infinite recursion
 
-            # Own Files
-            url = f"{self.microsoft_graph_url}/users/{userid}/drive/items/{folderId}/children"
-            while url:
-                response = self._make_request(url)
-                data = response.json()
-                all_folders.extend(data.get('value', []))
-                url = data.get('@odata.nextLink')
+            # Fetch own files
+            try:
+                url = f"{self.microsoft_graph_url}/users/{userid}/drive/items/{folderId}/children"
+                own_files = self._fetch_paginated_items(url, f"own files for user {userid}")
+                all_files.extend(own_files)
+            except Exception as e:
+                logger.error(f"Error fetching own files for user {userid}: {str(e)}")
 
-            # SharedFolder's Files
-            url = f"{self.microsoft_graph_url}/users/{userid}/drive/sharedWithMe"
-            while url:
-                response = self._make_request(url)
-                data = response.json()
-                all_folders.extend(data.get('value', []))
-                url = data.get('@odata.nextLink')
+            # Fetch shared files only for root folder to avoid duplicates
+            if folderId == "root":
+                try:
+                    url = f"{self.microsoft_graph_url}/users/{userid}/drive/sharedWithMe"
+                    shared_files = self._fetch_paginated_items(url, f"shared files for user {userid}")
+                    all_files.extend(shared_files)
+                except Exception as e:
+                    logger.error(f"Error fetching shared files for user {userid}: {str(e)}")
 
-            # Process all folders/files
-            """
-            In Below Process I found all Folders and then i check if folder then i call the same function with folderId to get all files inside that folder
-            If it's a file then i add it to seen dict to avoid duplicate files.
-            """
-            for data in all_folders:
-                if "folder" in data:  # it's a folder
-                    if "remoteItem" in data:  
-                        # Shared Folder
-                        drive_id = data.get("remoteItem", {}).get("parentReference", {}).get("driveId")
-                        item_id = data.get("id")
-                        shared_items = self._fetch_shared_folder_contents(userid,drive_id, item_id)
-                        for item in shared_items:
-                            seen[item["id"]] = item
-                    else:
-                        folderId = data.get('id')
-                        all_folders.extend(self.fetch_all_folders_files_for_user(userid, folderId, seen))
-
-                elif "file" in data:  # it's a file
-                    if data["id"] not in seen:
-                        seen[data["id"]] = data
-                else:
-                    continue
+            # Process files and folders
+            file_objects = {}  # Use dict for deduplication
             
-            """
-            Finally return the list of files after removing duplicates
-            seen is a dict with file id as key and file object as value.
-            """
-            return list(seen.values())
+            for item in all_files:
+                try:
+                    item_id = item.get('id')
+                    if not item_id:
+                        continue
+                        
+                    if item_id in seen:
+                        continue
+                        
+                    seen.add(item_id)
+
+                    if "folder" in item:
+                        # Handle folder
+                        if item_id in processed_folders:
+                            continue
+                            
+                        processed_folders.add(item_id)
+                        
+                        if "remoteItem" in item:
+                            # Shared folder
+                            drive_id = item.get("remoteItem", {}).get("parentReference", {}).get("driveId")
+                            if drive_id:
+                                shared_items = self._fetch_shared_folder_contents(userid, drive_id, item_id)
+                                for shared_item in shared_items:
+                                    shared_item_id = shared_item.get('id')
+                                    if shared_item_id and shared_item_id not in seen:
+                                        file_objects[shared_item_id] = shared_item
+                                        seen.add(shared_item_id)
+                        else:
+                            # Regular folder - recurse
+                            folder_files = self.fetch_all_folders_files_for_user(userid, item_id, seen)
+                            for folder_file in folder_files:
+                                folder_file_id = folder_file.get('id')
+                                if folder_file_id and folder_file_id not in file_objects:
+                                    file_objects[folder_file_id] = folder_file
+
+                    elif "file" in item:
+                        # Handle file
+                        if item_id not in file_objects:
+                            file_objects[item_id] = item
+
+                except Exception as e:
+                    logger.error(f"Error processing item {item.get('id', 'unknown')}: {str(e)}")
+                    continue
+
+            return list(file_objects.values())
 
         except Exception as e:
-            logger.error(f"ERROR in fetch_all_files_for_user: {e}", exc_info=True)
+            logger.error(f"ERROR in fetch_all_folders_files_for_user for user {userid}: {e}", exc_info=True)
             return []
 
-
-    def _fetch_shared_folder_contents(self, userid:str,drive_id: str, item_id: str):
+    def _fetch_paginated_items(self, initial_url: str, context: str = "") -> List[Dict]:
         """
-        Recursively fetch contents of a shared folder
-        Output : List of All Files within Shared Folder
+        Enhanced pagination handling with better error recovery.
+        """
+        all_items = []
+        url = initial_url
+        page_count = 0
+        max_pages = 500  # Prevent infinite loops
+        
+        while url and page_count < max_pages:
+            try:
+                response = self._make_request(url)
+                
+                if response.status_code == 404:
+                    logger.info(f"Resource not found for {context}")
+                    break
+                elif response.status_code != 200:
+                    logger.warning(f"Failed to fetch page {page_count + 1} for {context}: {response.status_code}")
+                    break
+
+                data = response.json()
+                items = data.get('value', [])
+                
+                if not items:
+                    break
+                    
+                all_items.extend(items)
+                url = data.get('@odata.nextLink')
+                page_count += 1
+                
+                if page_count % 10 == 0:  # Log progress every 10 pages
+                    logger.info(f"Processed {page_count} pages for {context}, found {len(all_items)} items so far")
+
+            except Exception as e:
+                logger.error(f"Error fetching page {page_count + 1} for {context}: {str(e)}")
+                break
+                
+        if page_count >= max_pages:
+            logger.warning(f"Stopped pagination after {max_pages} pages for {context}")
+            
+        return all_items
+
+    def _fetch_shared_folder_contents(self, userid: str, drive_id: str, item_id: str) -> List[Dict]:
+        """
+        Enhanced shared folder content fetching with recursion protection.
         """
         try:
+            if not all([userid, drive_id, item_id]):
+                logger.warning("Missing parameters for shared folder fetch")
+                return []
+                
             all_files = []
-            url = f"{self.microsoft_graph_url}/users/{userid}/drives/{drive_id}/items/{item_id}/children"
+            processed_items = set()  # Prevent infinite recursion
+            
+            def _recursive_fetch(current_drive_id: str, current_item_id: str, depth: int = 0) -> List[Dict]:
+                if depth > 10:  # Max recursion depth
+                    logger.warning(f"Maximum recursion depth reached for {current_item_id}")
+                    return []
+                    
+                if current_item_id in processed_items:
+                    return []
+                    
+                processed_items.add(current_item_id)
+                
+                files = []
+                url = f"{self.microsoft_graph_url}/users/{userid}/drives/{current_drive_id}/items/{current_item_id}/children"
+                
+                try:
+                    items = self._fetch_paginated_items(url, f"shared folder {current_item_id}")
+                    
+                    for child in items:
+                        try:
+                            if "folder" in child:
+                                # Recursive call for folders
+                                child_files = _recursive_fetch(current_drive_id, child["id"], depth + 1)
+                                files.extend(child_files)
+                            elif "file" in child:
+                                files.append(child)
+                        except Exception as e:
+                            logger.error(f"Error processing shared folder child {child.get('id')}: {str(e)}")
+                            continue
+                            
+                except Exception as e:
+                    logger.error(f"Error fetching shared folder contents for {current_item_id}: {str(e)}")
+                    
+                return files
 
-            while url:
-                response = self._make_request(url)
-                data = response.json()
-                for child in data.get("value", []):
-                    if "folder" in child:
-                        all_files.extend(
-                            self._fetch_shared_folder_contents(userid, drive_id, child["id"])
-                        )
-                    else:
-                        all_files.append(child)
-                url = data.get("@odata.nextLink")
-
+            all_files = _recursive_fetch(drive_id, item_id)
             return all_files
 
         except Exception as e:
             logger.error(f"ERROR fetching shared folder contents: {e}", exc_info=True)
             return []
 
-    # Method : Fetch All Files from OneDrive
-    def browse_files_sync(self, file_queue:Optional[Queue] = None ) -> List[Dict]:
-
+    def browse_files_sync(self, file_queue: Optional[Queue] = None) -> List[Dict]:
+        """
+        Enhanced file browsing with parallel processing and better error handling.
+        """
         all_tenant_files = []
 
-        # Fetching all Users available in Tennat and Individual
-        all_user = self.get_site_users()
+        try:
+            # Fetch all users
+            all_users = self.get_site_users()
+            
+            if not all_users:
+                logger.warning("No users found")
+                return []
 
-        # Fetch All Files based on UserId
-        for user in all_user:
-            userid = user.get('id')
-            logger.info(f"User : {user.get('mail')}")
+            logger.info(f"Processing files for {len(all_users)} users")
+            
+            # Process users in parallel for better performance
+            with ThreadPoolExecutor(max_workers=min(self.max_workers, len(all_users))) as executor:
+                future_to_user = {}
+                
+                for user in all_users:
+                    userid = user.get('id')
+                    if not userid:
+                        logger.warning(f"User missing ID: {user}")
+                        continue
+                        
+                    future = executor.submit(self._process_user_files, userid, user)
+                    future_to_user[future] = user
+
+                # Collect results
+                for future in as_completed(future_to_user):
+                    user = future_to_user[future]
+                    try:
+                        user_data = future.result(timeout=300)  # 5 minute timeout per user
+                        if user_data:
+                            all_tenant_files.append(user_data)
+                    except Exception as e:
+                        logger.error(f"Error processing user {user.get('mail', user.get('id'))}: {str(e)}")
+                        continue
+
+            # Standardize files
+            standard_format_files = self.standarized_files(all_tenant_files)
+            logger.info(f"Total standardized documents: {len(standard_format_files)}")
+
+            return standard_format_files
+
+        except Exception as e:
+            logger.error(f"Error in browse_files_sync: {str(e)}", exc_info=True)
+            return []
+
+    def _process_user_files(self, userid: str, user: Dict) -> Optional[Dict]:
+        """
+        Process files for a single user with enhanced error handling.
+        """
+        try:
+            user_email = user.get('mail') or user.get('userPrincipalName', 'Unknown')
+            logger.info(f"Processing files for user: {user_email}")
+            
             all_files_for_user = self.fetch_all_folders_files_for_user(userid)
-            data = {
-                "user": user.get('id'),
+            
+            if not all_files_for_user:
+                logger.info(f"No files found for user {user_email}")
+                return None
+                
+            logger.info(f"Found {len(all_files_for_user)} files for user {user_email}")
+            
+            return {
+                "user": userid,
+                "user_info": user,
                 "files": all_files_for_user
             }
+            
+        except Exception as e:
+            logger.error(f"Error processing files for user {userid}: {str(e)}")
+            return None
 
-            logger.info('File Read Succesfully!')
-            all_tenant_files.append(data)
-
-        standard_format_files = self.standarized_files(all_tenant_files)
-        logger.info(f"Total Standarized Documents: {len(standard_format_files)}")
-
-        return standard_format_files
-    
-    # Method : Standarized Document Format
-    def standarized_files(self,all_files: List[Dict]) -> List[StandardizedDocument]:
-        standarized_documents = []
+    def standarized_files(self, all_files: List[Dict]) -> List[StandardizedDocument]:
+        """
+        Enhanced file standardization with better error handling and validation.
+        """
+        standardized_documents = []
+        
+        if not all_files:
+            logger.warning("No files to standardize")
+            return []
 
         for data in all_files:
             try:
                 userid = data.get('user')
+                user_info = data.get('user_info', {})
                 files = data.get('files', [])
-                for file in files:  
-                    driveid = file.get('remoteItem', {}).get('parentReference', {}).get('driveId') if file.get('remoteItem') else file.get('parentReference', {}).get('driveId')
-                    if not driveid:
-                        logger.warning(f"Skipping file {file.get('id')} due to missing driveId")
-                        continue
-                    fileid = file.get('id')
-                    download_url = f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/content"
-                    user_permission_detail,role_permissions = self.get_file_users(userid,driveid,fileid)
-        
-                    logger.info(f"User Permissions for file {file.get('id')}: {user_permission_detail}")
-                    logger.info(f"Processing file: {file.get('name')} (ID: {file.get('id')}) for user {userid}")
-                    doc = {
-                        "filename": file.get('name', 'unknown'),
-                        "file_source_path": download_url,
-                        "origin": self.connector_type,
-                        "user_permissions": list(user_permission_detail.keys()),
-                        "role_permissions": role_permissions,
-                        "metadata": {
-                            "file_id": file.get('id'),
-                            "file_type": file.get('file', {}).get('mimeType'),
-                            "created_by": file.get('createdBy', {}).get('user', {}).get('displayName'),
-                            "created_date": file.get('createdDateTime'),
-                            "last_modified_by": file.get('lastModifiedBy', {}).get('user', {}).get('displayName'),
-                            "last_modified_date": file.get('lastModifiedDateTime'),
-                            "size": file.get('size'),
-                            "web_url": file.get('webUrl'),
-                            "parent_folder_id": file.get('parentReference', {}).get('id'),
-                            "parent_folder_path": file.get('parentReference', {}).get('path'),
-                            "role_permissions": user_permission_detail,
-                            "user_id": userid,
-                            "drive_id": driveid,
-                            "file_id": fileid
-                        }
-                    }
-
-                    # Download and set raw content if size is reasonable (e.g., < 10MB)
-                    # if file_size < 10 * 1024 * 1024 :
-                    content_bytes = self.download_file_sync(download_url)
-                    if content_bytes:
-                        doc['raw_content'] = base64.b64encode(content_bytes).decode('utf-8')
-                    else:
-                        doc['raw_content'] = None
-                    standarized_documents.append(doc)
-
-                return standarized_documents
+                
+                if not userid or not files:
+                    logger.warning(f"Invalid data structure for user {userid}")
+                    continue
+                    
+                logger.info(f"Standardizing {len(files)} files for user {userid}")
+                
+                # Process files in batches for memory efficiency
+                batch_size = 100
+                for i in range(0, len(files), batch_size):
+                    batch = files[i:i + batch_size]
+                    batch_docs = self._process_file_batch(batch, userid, user_info)
+                    standardized_documents.extend(batch_docs)
+                    
+                    if len(batch_docs) > 0:
+                        logger.info(f"Processed batch {i//batch_size + 1} for user {userid}: {len(batch_docs)} documents")
 
             except Exception as e:
-                logger.error(f"Error processing file {file.get('id')}: {str(e)}", exc_info=True)
+                logger.error(f"Error processing user data: {str(e)}", exc_info=True)
                 continue
 
-        return standarized_documents
-    
+        return standardized_documents
 
-    # Method : Find All users which is associated with file
-    def get_file_users(self,userid:str,driveid:str,fileid:str) -> List[str]:
+    def _process_file_batch(self, files: List[Dict], userid: str, user_info: Dict) -> List[Dict]:
+        """
+        Process a batch of files with enhanced error handling.
+        """
+        batch_documents = []
+        
+        for file in files:
+            try:
+                doc = self._process_single_file(file, userid, user_info)
+                if doc:
+                    batch_documents.append(doc)
+            except Exception as e:
+                logger.error(f"Error processing file {file.get('id', 'unknown')}: {str(e)}")
+                continue
+                
+        return batch_documents
+
+    def _process_single_file(self, file: Dict, userid: str, user_info: Dict) -> Optional[Dict]:
+        """
+        Process a single file with comprehensive validation and error handling.
+        """
+        try:
+            # Validate required fields
+            file_id = file.get('id')
+            file_name = file.get('name')
+            
+            if not file_id or not file_name:
+                logger.warning(f"File missing required fields: id={file_id}, name={file_name}")
+                return None
+
+            # Get drive ID with fallback logic
+            drive_id = None
+            if file.get('remoteItem'):
+                drive_id = file.get('remoteItem', {}).get('parentReference', {}).get('driveId')
+            else:
+                drive_id = file.get('parentReference', {}).get('driveId')
+                
+            if not drive_id:
+                # Try to get drive ID from user's default drive
+                try:
+                    drive_response = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drive")
+                    if drive_response.status_code == 200:
+                        drive_data = drive_response.json()
+                        drive_id = drive_data.get('id')
+                except Exception as e:
+                    logger.warning(f"Could not determine drive ID for file {file_id}: {str(e)}")
+                    
+            if not drive_id:
+                logger.warning(f"Skipping file {file_id} due to missing driveId")
+                return None
+
+            # Construct download URL
+            download_url = f"{self.microsoft_graph_url}/users/{userid}/drives/{drive_id}/items/{file_id}/content"
+            
+            # Get file size for download decision
+            file_size = file.get('size', 0)
+            if file_size > self.max_file_size:
+                logger.warning(f"File {file_name} too large ({file_size} bytes), skipping content download")
+                raw_content = None
+            else:
+                # Get user permissions
+                try:
+                    user_permission_detail, role_permissions = self.get_file_users(userid, drive_id, file_id)
+                except Exception as e:
+                    logger.warning(f"Could not fetch permissions for file {file_id}: {str(e)}")
+                    user_permission_detail, role_permissions = {}, []
+
+                # Create standardized document
+                doc = {
+                    "filename": file_name,
+                    "file_source_path": download_url,
+                    "origin": self.connector_type,
+                    "user_permissions": list(user_permission_detail.keys()) if user_permission_detail else [],
+                    "role_permissions": role_permissions,
+                    "metadata": {
+                        "file_id": file_id,
+                        "file_type": file.get('file', {}).get('mimeType', 'unknown'),
+                        "created_by": file.get('createdBy', {}).get('user', {}).get('displayName', 'Unknown'),
+                        "created_date": file.get('createdDateTime'),
+                        "last_modified_by": file.get('lastModifiedBy', {}).get('user', {}).get('displayName', 'Unknown'),
+                        "last_modified_date": file.get('lastModifiedDateTime'),
+                        "size": file_size,
+                        "web_url": file.get('webUrl', ''),
+                        "parent_folder_id": file.get('parentReference', {}).get('id'),
+                        "parent_folder_path": file.get('parentReference', {}).get('path', ''),
+                        "role_permissions": user_permission_detail,
+                        "user_id": userid,
+                        "user_email": user_info.get('mail') or user_info.get('userPrincipalName'),
+                        "drive_id": drive_id,
+                        "file_id": file_id,
+                        "is_shared": "remoteItem" in file,
+                        "download_url": download_url
+                    }
+                }
+
+                # Download content if file size is reasonable
+                if file_size > 0 and file_size <= self.max_file_size:
+                    try:
+                        content_bytes = self.download_file_sync(download_url)
+                        if content_bytes:
+                            doc['raw_content'] = base64.b64encode(content_bytes).decode('utf-8')
+                        else:
+                            doc['raw_content'] = None
+                    except Exception as e:
+                        logger.warning(f"Failed to download content for file {file_id}: {str(e)}")
+                        doc['raw_content'] = None
+                else:
+                    doc['raw_content'] = None
+
+                return doc
+
+        except Exception as e:
+            logger.error(f"Error processing file {file.get('id', 'unknown')}: {str(e)}")
+            return None
+
+    def get_file_users(self, userid: str, driveid: str, fileid: str) -> Tuple[Dict[str, List[str]], List[int]]:
+        """
+        Enhanced file permission fetching with better error handling and validation.
+        """
         user_permissions = {}
         all_roles = self._load_roles()
         role_permissions = []
+        
         try:
-            if not all([userid,driveid,fileid]):
+            # Validate parameters
+            if not all([userid, driveid, fileid]):
                 logger.warning(f"Missing parameters to fetch file users: userid={userid}, driveid={driveid}, fileid={fileid}")
-                return []
-            # Fetch the file permissions
-            permissions = self._make_request(f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions")
-            data = permissions.json()
-            for permission in data.get('value', []):
-                # First Get the Owner Details
-                if permission.get('grantedTo', {}).get('user'):
-                    user = permission['grantedTo']['user']
-                    email = user.get('email')
-                    role = permission.get('roles', [])
-                    if email and email not in user_permissions:
-                        user_permissions[email] = role
-                    else:
-                        user_permissions[email].extend(role)
-                        user_permissions[email] = list(set(user_permissions[email]))
-                # Then Get the Shared Details
-                elif permission.get('grantedToIdentities', []):
-                    for identity in permission['grantedToIdentities']:
-                        user = identity.get('user')
-                        email = user.get('email') if user else None
-                        roles = permission.get('roles', [])
-                        if email and email not in user_permissions:
-                            user_permissions[email] = roles
-                        else:
+                return {}, []
+
+            # Fetch file permissions with error handling
+            permissions_url = f"{self.microsoft_graph_url}/users/{userid}/drives/{driveid}/items/{fileid}/permissions"
+            
+            try:
+                response = self._make_request(permissions_url)
+                
+                if response.status_code == 404:
+                    logger.info(f"No permissions found for file {fileid}")
+                    return {}, []
+                elif response.status_code != 200:
+                    logger.warning(f"Failed to fetch permissions for file {fileid}: {response.status_code}")
+                    return {}, []
+                    
+                data = response.json()
+                
+            except Exception as e:
+                logger.warning(f"Error fetching permissions for file {fileid}: {str(e)}")
+                return {}, []
+
+            # Process permissions
+            permissions_list = data.get('value', [])
+            processed_roles = set()
+            
+            for permission in permissions_list:
+                try:
+                    # Extract roles
+                    roles = permission.get('roles', [])
+                    
+                    # Process direct user permissions
+                    if permission.get('grantedTo', {}).get('user'):
+                        user = permission['grantedTo']['user']
+                        email = user.get('email') or user.get('userPrincipalName')
+                        
+                        if email:
+                            if email not in user_permissions:
+                                user_permissions[email] = []
                             user_permissions[email].extend(roles)
-                            user_permissions[email] = list(set(user_permissions[email]))
+                            user_permissions[email] = list(set(user_permissions[email]))  # Remove duplicates
 
-            for role in self._load_roles().keys():
-                role_permissions.append(all_roles[role])
-                role_permissions = list(set(role_permissions))
+                    # Process shared user permissions
+                    elif permission.get('grantedToIdentities', []):
+                        for identity in permission['grantedToIdentities']:
+                            user = identity.get('user')
+                            if user:
+                                email = user.get('email') or user.get('userPrincipalName')
+                                if email:
+                                    if email not in user_permissions:
+                                        user_permissions[email] = []
+                                    user_permissions[email].extend(roles)
+                                    user_permissions[email] = list(set(user_permissions[email]))
 
-            return user_permissions,role_permissions
+                    # Collect all roles for role_permissions
+                    processed_roles.update(roles)
+                    
+                except Exception as e:
+                    logger.warning(f"Error processing permission entry: {str(e)}")
+                    continue
+
+            # Convert role names to role IDs
+            for role_name in processed_roles:
+                role_id = all_roles.get(role_name.lower())
+                if role_id:
+                    role_permissions.append(role_id)
+                    
+            role_permissions = list(set(role_permissions))  # Remove duplicates
+            
+            logger.debug(f"File {fileid} permissions: {len(user_permissions)} users, roles: {processed_roles}")
+            
+            return user_permissions, role_permissions
 
         except Exception as e:
             logger.error(f"Error fetching users for file {fileid}: {str(e)}", exc_info=True)
-            return {}
+            return {}, []
 
-    # Method : download_file_sync
-    def download_file_sync(self,file_path:str) -> bytes:
-        try: 
-            chunk_size: int = 1024 * 1024
+    def download_file_sync(self, file_path: str) -> Optional[bytes]:
+        """
+        Enhanced file download with streaming and better error handling.
+        """
+        try:
+            if not file_path or file_path == "Not Applicable":
+                return "No Content Found".encode('utf-8')
 
-            response = self._make_request(file_path, method="GET")
-            response.raise_for_status()
+            # Ensure the URL ends with /content
+            if not file_path.endswith("/content"):
+                file_path = f"{file_path}/content"
 
+            # Validate URL
+            parsed_url = urlparse(file_path)
+            if not parsed_url.scheme or not parsed_url.netloc:
+                logger.error(f"Invalid file path URL: {file_path}")
+                return None
+
+            # Use streaming for large files
+            response = self._make_request(file_path, method="GET", stream=True)
+            
+            if response.status_code != 200:
+                logger.warning(f"Failed to download file: HTTP {response.status_code}")
+                return None
+
+            # Check content length
+            content_length = response.headers.get('content-length')
+            if content_length and int(content_length) > self.max_file_size:
+                logger.warning(f"File too large to download: {content_length} bytes")
+                response.close()
+                return None
+
+            # Download in chunks with progress tracking
             file_data = bytearray()
-            for chunk in response.iter_content(chunk_size=chunk_size):
-                if chunk:  # skip keep-alive chunks
-                    file_data.extend(chunk)
+            total_size = 0
+            
+            try:
+                for chunk in response.iter_content(chunk_size=self.chunk_size):
+                    if chunk:
+                        file_data.extend(chunk)
+                        total_size += len(chunk)
+                        
+                        # Check if we've exceeded the size limit during download
+                        if total_size > self.max_file_size:
+                            logger.warning(f"File size exceeded limit during download: {total_size} bytes")
+                            response.close()
+                            return None
 
-            return bytes(file_data)
+                logger.debug(f"Successfully downloaded file: {total_size} bytes")
+                return bytes(file_data)
+
+            finally:
+                response.close()
 
         except Exception as e:
             logger.error(f"Failed to download file {file_path}: {str(e)}", exc_info=True)
             return None
 
-    
-class OnedriveConnector(BaseConnector):
 
+class OnedriveConnector(BaseConnector):
+    """
+    Enhanced OneDrive Connector with improved validation and error handling.
+    """
+    
     connector_type: Literal['onedrive'] = "onedrive"
-    name : str = "OneDrive Connector"
+    name: str = "OneDrive Connector"
 
     # Authentication Parameter
     tenant_id: str = Field(..., description="Microsoft tenant ID")
@@ -518,52 +1018,112 @@ class OnedriveConnector(BaseConnector):
     # Private attribute to hold the integration instance
     _integration: Optional[OneDriveIntegration] = None
 
-    # connect method
-    def connect(self):
-        self._integration = OneDriveIntegration(
-            tenant_id= "123",
-            client_id="123",
-            certificate_password="123",
-            certificate_base64="123"
-        )
+    def connect(self) -> bool:
+        """Enhanced connection method with proper parameter validation."""
+        try:
+            # Validate required parameters
+            if not all([self.tenant_id, self.client_id]):
+                logger.error("Missing required authentication parameters")
+                return False
+                
+            self._integration = OneDriveIntegration(
+                tenant_id=self.tenant_id,
+                client_id=self.client_id,
+                certificate_password=self.certificate_password,
+                certificate_base64=self.certificate_base64
+            )
 
-        if self._integration.access_token is not None:
-            logger.info("Outlook Integration Connected Successfully!")
-            return True
-        else:
-            logger.error("OneDrive Integration failed to Connect!")
+            if self._integration and self._integration.access_token:
+                # Test the connection
+                if self._integration.test_connection():
+                    logger.info("OneDrive Integration Connected Successfully!")
+                    return True
+                else:
+                    logger.error("OneDrive connection test failed!")
+                    return False
+            else:
+                logger.error("OneDrive Integration failed to initialize!")
+                return False
+                
+        except Exception as e:
+            logger.error(f"Error connecting to OneDrive: {str(e)}")
             return False
 
     def test_connection(self) -> bool:
+        """Enhanced connection test with better error reporting."""
         try:
             if self._integration is None:
-                logger.error("Please Call Connect Method First!")
-            if self._integration.test_connection() is not None:
-                logger.info("Connection Test successfully!")
+                logger.error("Integration not initialized. Please call connect() method first!")
+                return False
+                
+            result = self._integration.test_connection()
+            
+            if result:
+                logger.info("Connection test successful!")
+                return True
             else:
-                logger.error("Test Connection not Successfully!")
+                logger.error("Connection test failed!")
+                return False
 
         except Exception as e:
-            logger.error(f"Error: {e}")
+            logger.error(f"Error during connection test: {str(e)}")
+            return False
 
-    def browse_files_sync(self, file_queue: Optional[Queue] = None) -> List[Dict]:
-
-        return {"files": self._integration.browse_files_sync(file_queue) ,"groups": []}
-
+    def browse_files_sync(self, file_queue: Optional[Queue] = None) -> Dict:
+        """Enhanced file browsing with proper error handling."""
+        try:
+            if self._integration is None:
+                logger.error("Integration not initialized. Please call connect() method first!")
+                return {"files": [], "groups": []}
+                
+            files = self._integration.browse_files_sync(file_queue)
+            
+            return {
+                "files": files if files else [],
+                "groups": []  # OneDrive doesn't support groups
+            }
+            
+        except Exception as e:
+            logger.error(f"Error browsing files: {str(e)}")
+            return {"files": [], "groups": []}
 
     def download_file_sync(self, file_path: str) -> Optional[bytes]:
-        return self._integration.download_file_sync(file_path)
-    
-if __name__ == "__main__":
-        connector = OneDriveIntegration(
-            # name="OneDrive Connector",
+        """Enhanced file download with validation."""
+        try:
+            if self._integration is None:
+                logger.error("Integration not initialized. Please call connect() method first!")
+                return None
+                
+            if not file_path:
+                logger.error("File path cannot be empty")
+                return None
+                
+            return self._integration.download_file_sync(file_path)
+            
+        except Exception as e:
+            logger.error(f"Error downloading file {file_path}: {str(e)}")
+            return None
 
+
+if __name__ == "__main__":
+    # Enhanced testing with better error handling
+    try:
+        connector = OneDriveIntegration(
             tenant_id="123",
             client_id="123",
             certificate_password="123",
             certificate_base64="123"
         )
 
-        connector.connect()
-        all_data = connector.get_file_users("31bf8af35d3a1db7","915ef3720d8cf483","915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406")
-        print(all_data)
+        if connector.connect():
+            logger.info("Connection successful, testing file permissions...")
+            all_data = connector.get_file_users(
+                "31bf8af35d3a1db7",
+                "915ef3720d8cf483", 
+                "915EF3720D8CF483!s72af73ddcf114d8887cde4ee343e0406"
+            )
+            print(f"File permissions result: {all_data}")
+        else:
+            logger.error("Failed to connect to OneDrive")
+            
+    except Exception as e:
